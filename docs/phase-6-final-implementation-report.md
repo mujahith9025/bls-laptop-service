@@ -2,7 +2,9 @@
 
 **Project:** BLS Laptop Service — *The Precision Bench*  
 **Workspace Root:** `d:\My Project\bls-laptop-service`  
-**Final Status:** **IMPLEMENTATION COMPLETED — AWAITING DEPLOYMENT APPROVAL**
+**Final Status:** **COMPLETED AND DEPLOYED**  
+**Live URL:** https://bls-laptop-service.vercel.app  
+**GitHub Repository:** https://github.com/mujahith9025/bls-laptop-service (`main`, auto-deploy enabled on Vercel)
 
 ---
 
