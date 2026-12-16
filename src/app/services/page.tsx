@@ -44,14 +44,12 @@ export default function ServicesDirectoryPage() {
         <section className="border-b border-border-dark bg-obsidian precision-grid-bg py-12 sm:py-16">
           <Container>
             <Breadcrumb items={breadcrumbs} tone="dark" />
-            <TechnicalLabel tone="dark">FIVE DEVICE PLATFORMS · ALL BRANDS</TechnicalLabel>
+            <TechnicalLabel tone="dark">ALL BRANDS · FIVE DEVICE CATEGORIES</TechnicalLabel>
             <h1 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight text-ink-light sm:text-5xl">
-              Confirmed hardware service &amp; custom build capabilities.
+              Repairs, upgrades &amp; custom PC builds.
             </h1>
             <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-muted sm:text-base">
-              Choose a dedicated service guide below for subsystem details, symptom notes, and
-              direct WhatsApp enquiry options, or explore the interactive Hardware Layer Bench on
-              our homepage.
+              Pick a device category below to check what we handle or send us a quick WhatsApp message.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <ActionLink

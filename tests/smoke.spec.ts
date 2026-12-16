@@ -14,7 +14,7 @@ test.describe("BLS Laptop Service — Hardware Bench Functional Verification", (
     // 1. Minimal Hero loads fast with zero heavy WebGL canvas
     await expect(page.getByRole("banner")).toBeVisible();
     await expect(
-      page.getByRole("heading", { level: 1, name: /Precision begins beneath the surface/i }),
+      page.getByRole("heading", { level: 1, name: /Fast, honest care for your laptop/i }),
     ).toBeVisible();
     await expect(page.locator("canvas")).toHaveCount(0);
     await expect(page.getByTestId("hero-workbench")).toBeVisible();

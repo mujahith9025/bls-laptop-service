@@ -122,20 +122,19 @@ export function EnquiryBuilder({
       {showHeading && (
         <div className="mb-5">
           <div className="font-mono text-xs tracking-wider text-cyan-bright uppercase">
-            Client-Side Enquiry Summary Builder
+            Quick Enquiry
           </div>
           {headingAs === "h2" ? (
             <h2 className="mt-1.5 font-display text-xl font-semibold text-ink-light sm:text-2xl">
-              Prepare your repair or custom PC brief
+              Send a quick WhatsApp message
             </h2>
           ) : (
             <h3 className="mt-1.5 font-display text-xl font-semibold text-ink-light sm:text-2xl">
-              Prepare your repair or custom PC brief
+              Send a quick WhatsApp message
             </h3>
           )}
           <p className="mt-1 text-sm text-ink-muted">
-            Select your device category and symptom below to format a direct WhatsApp message for
-            our Old Pallavaram workshop.
+            Pick your device and issue below to prepare your WhatsApp message in one click.
           </p>
         </div>
       )}
@@ -143,7 +142,7 @@ export function EnquiryBuilder({
       {/* 5-Device Category Selector */}
       <div>
         <div className="mb-2 font-mono text-[11px] tracking-wider text-ink-muted uppercase">
-          1. Select Device or Build Category
+          1. Pick Your Device
         </div>
         <div
           className="flex flex-wrap gap-2"
@@ -201,8 +200,8 @@ export function EnquiryBuilder({
         className="mt-5"
       >
         <div className="mb-2 font-mono text-[11px] tracking-wider text-ink-muted uppercase">
-          2. Common {activeCategory.shortLabel}{" "}
-          {categoryId === "custom-pc" ? "Workload" : "Issue"}
+          2. What is the{" "}
+          {categoryId === "custom-pc" ? "PC For?" : "Issue?"}
         </div>
         <div className="flex flex-wrap gap-2">
           {activeCategory.triageSymptoms.map((sym) => {
@@ -298,7 +297,7 @@ export function EnquiryBuilder({
             setNotes(e.target.value);
             if (e.target.value.trim()) setValidationError(null);
           }}
-          placeholder="Describe what happened, or share preferred visit timing…"
+          placeholder="Tell us what happened or what you need..."
           className="mt-1.5 w-full rounded-lg border border-border-dark bg-obsidian px-3.5 py-2.5 text-sm text-ink-light placeholder:text-ink-muted/60 focus:border-cyan-bright"
         />
       </div>
@@ -306,7 +305,7 @@ export function EnquiryBuilder({
       {/* Target Contact Line Selector */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border-dark pt-4">
         <span className="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
-          Target WhatsApp &amp; Voice Line:
+          Send To:
         </span>
         <div className="flex flex-wrap gap-2">
           <button
@@ -341,7 +340,7 @@ export function EnquiryBuilder({
       {/* Live Preview */}
       <div className="mt-4 rounded-xl border border-border-dark bg-obsidian p-4">
         <div className="font-mono text-[10px] tracking-wider text-cyan-bright uppercase">
-          Live Formatted Message Preview
+          Message Preview
         </div>
         <div
           data-testid="enquiry-preview-text"
@@ -420,7 +419,7 @@ export function EnquiryBuilder({
       </div>
 
       <p className="mt-3 text-[11px] text-ink-muted">
-        Client-side message formatter only: no personal data is stored on a server.
+        Formatted in your browser — nothing is stored on any server.
       </p>
     </form>
   );

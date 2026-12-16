@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 const NAV_ITEMS = [
   { href: "/", label: "Home", matchExact: true },
   { href: "/services", label: "Services", matchPrefix: "/services" },
-  { href: "/about", label: "About BLS", matchExact: true },
+  { href: "/about", label: "About", matchExact: true },
   { href: "/#how-it-works", label: "How It Works", matchExact: false },
   { href: "/contact", label: "Contact", matchExact: true },
 ] as const;
@@ -112,7 +112,7 @@ export function SiteHeader() {
                 data-testid="header-enquire-cta"
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-cobalt-hover/60 bg-cobalt-action px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover"
               >
-                <span>Enquire / Visit</span>
+                <span>Contact / Visit</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>

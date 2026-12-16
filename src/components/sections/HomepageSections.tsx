@@ -57,32 +57,29 @@ export function ServicesShowcaseSection() {
           <SectionHeading
             headingId="services-heading"
             tone="light"
-            label="CONFIRMED SERVICE SCOPE · ALL BRANDS"
-            title="Technology deserves precision care."
-            description="Every major personal device platform—from chip-level laptop & desktop repairs to bespoke custom PCs, smartphones, and tablets—handled cleanly under one roof."
+            label="ALL BRANDS · OLD PALLAVARAM"
+            title="What we repair & build."
+            description="Laptops, desktops, custom PCs, phones, and tablets — all serviced under one roof."
           />
           <Link
             href="/services"
             data-testid="view-all-services-link"
             className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg border border-cobalt bg-cobalt px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cobalt-action"
           >
-            <span>All Service Pages</span>
+            <span>All Services</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
         {/* Varied Asymmetric Precision Bento Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Featured Wide Panel: Laptop Repair */}
           <article className="flex flex-col justify-between rounded-2xl border border-border-light bg-surface-white p-6 sm:p-7 lg:col-span-7">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-cobalt uppercase">
                   <LaptopIcon className="h-4 w-4" aria-hidden="true" />
-                  <span>01 · {laptop.brandsNote}</span>
-                </span>
-                <span className="rounded-md bg-alabaster px-2.5 py-1 font-mono text-[11px] text-ink-dark-muted">
-                  10 Confirmed Capabilities
+                  <span>{laptop.brandsNote}</span>
                 </span>
               </div>
 
@@ -95,7 +92,7 @@ export function ServicesShowcaseSection() {
 
               <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-12 sm:items-start">
                 <ul className="grid grid-cols-1 gap-1.5 text-sm text-ink-dark sm:col-span-7 sm:grid-cols-2">
-                  {laptop.capabilities.map((cap) => (
+                  {laptop.capabilities.slice(0, 6).map((cap) => (
                     <li key={cap} className="flex items-start gap-2">
                       <CheckCircle2
                         className="mt-0.5 h-4 w-4 shrink-0 text-cobalt"
@@ -120,14 +117,14 @@ export function ServicesShowcaseSection() {
                 data-testid="service-link-laptop"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-cobalt px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-cobalt-action"
               >
-                <span>Explore Laptop Repair</span>
+                <span>Laptop Services</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a
                 href="#anatomy"
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border-light px-4 py-2 text-sm font-medium text-ink-dark transition-colors hover:border-cobalt"
               >
-                <span>Inspect Hardware Layers</span>
+                <span>Check Parts Guide</span>
               </a>
             </div>
           </article>
@@ -139,7 +136,7 @@ export function ServicesShowcaseSection() {
                 <div className="flex items-center justify-between gap-2 font-mono text-xs font-medium text-cobalt uppercase">
                   <span className="inline-flex items-center gap-2">
                     <DesktopIcon className="h-4 w-4" aria-hidden="true" />
-                    <span>02 · Desktops &amp; Workstations</span>
+                    <span>Desktops &amp; Workstations</span>
                   </span>
                 </div>
                 <h3 className="mt-2.5 font-display text-xl font-semibold text-ink-dark">
@@ -149,7 +146,7 @@ export function ServicesShowcaseSection() {
                   {desktop.summary}
                 </p>
                 <ul className="mt-3 space-y-1 text-sm text-ink-dark">
-                  {desktop.capabilities.slice(0, 4).map((cap) => (
+                  {desktop.capabilities.slice(0, 3).map((cap) => (
                     <li key={cap} className="flex items-start gap-2">
                       <CheckCircle2
                         className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cobalt"
@@ -166,7 +163,7 @@ export function ServicesShowcaseSection() {
                   data-testid="service-link-desktop"
                   className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-cobalt hover:underline"
                 >
-                  <span>Explore Desktop Repair</span>
+                  <span>Desktop Services</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -176,7 +173,7 @@ export function ServicesShowcaseSection() {
               <div>
                 <div className="inline-flex items-center gap-2 font-mono text-xs font-medium text-gold-precision uppercase">
                   <CustomPcIcon className="h-4 w-4" aria-hidden="true" />
-                  <span>03 · Custom Architecture</span>
+                  <span>Bespoke Builds</span>
                 </div>
                 <h3 className="mt-2.5 font-display text-xl font-semibold text-ink-light">
                   {customPc.title}
@@ -201,7 +198,7 @@ export function ServicesShowcaseSection() {
                   data-testid="service-link-custom-pc"
                   className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-cyan-bright hover:underline"
                 >
-                  <span>Explore Custom PC Builds</span>
+                  <span>Explore Custom PCs</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -214,7 +211,7 @@ export function ServicesShowcaseSection() {
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-cobalt uppercase">
                   <MobileIcon className="h-4 w-4" aria-hidden="true" />
-                  <span>04 · {mobile.brandsNote}</span>
+                  <span>{mobile.brandsNote}</span>
                 </span>
               </div>
               <h3 className="mt-2.5 font-display text-xl font-semibold text-ink-dark">
@@ -240,7 +237,7 @@ export function ServicesShowcaseSection() {
                 data-testid="service-link-mobile"
                 className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-cobalt hover:underline"
               >
-                <span>Explore Mobile Repair</span>
+                <span>Mobile Services</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -251,7 +248,7 @@ export function ServicesShowcaseSection() {
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-cobalt uppercase">
                   <TabletIcon className="h-4 w-4" aria-hidden="true" />
-                  <span>05 · {tablet.brandsNote}</span>
+                  <span>{tablet.brandsNote}</span>
                 </span>
               </div>
               <h3 className="mt-2.5 font-display text-xl font-semibold text-ink-dark">
@@ -277,7 +274,7 @@ export function ServicesShowcaseSection() {
                 data-testid="service-link-tablet"
                 className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-cobalt hover:underline"
               >
-                <span>Explore Tablet Repair</span>
+                <span>Tablet Services</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -304,41 +301,40 @@ export function HardwareBridgeAndTriageSection() {
               <SectionHeading
                 headingId="triage-heading"
                 tone="dark"
-                label="INSIDE YOUR MACHINE & MULTI-DEVICE TRIAGE"
+                label="QUICK ENQUIRY"
                 title="Share your issue in seconds."
-                description="Inspect hardware layers above or pick any device category here to format a clear, structured WhatsApp summary with zero guesswork."
+                description="Pick your device and issue on the right to send a ready-made message on WhatsApp."
               />
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href="#anatomy"
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-cyan-bright/50 bg-obsidian px-4 py-2 text-sm font-semibold text-cyan-bright transition-colors hover:bg-cobalt/30"
                 >
-                  <span>Revisit Hardware Layer X-Ray</span>
+                  <span>Open Laptop Parts Guide</span>
                 </a>
                 <Link
                   href="/about"
                   className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border-dark px-4 py-2 text-sm font-medium text-ink-muted transition-colors hover:text-ink-light"
                 >
-                  <span>About BLS Workshop</span>
+                  <span>About Our Shop</span>
                 </Link>
               </div>
             </div>
 
             {/* Why BLS — Grounded Exclusively in Verified Facts */}
-            <div className="rounded-2xl border border-border-dark bg-slate-deep/80 p-5 sm:p-6">
+            <div className="rounded-2xl border border-border-dark bg-slate-deep/80 p-5">
               <div className="font-mono text-xs tracking-wider text-gold-precision uppercase">
-                Why Choose BLS Laptop Service
+                Why Choose BLS
               </div>
-              <ul className="mt-4 space-y-3 text-sm text-ink-muted">
+              <ul className="mt-3 space-y-2.5 text-sm text-ink-muted">
                 <li className="flex items-start gap-2.5">
                   <ShieldCheck
                     className="mt-0.5 h-4 w-4 shrink-0 text-cyan-bright"
                     aria-hidden="true"
                   />
                   <span>
-                    <strong className="text-ink-light">Five Device Platforms, One Workshop:</strong>{" "}
-                    Laptops, desktops, custom PC builds, smartphones, and tablets across all
-                    brands.
+                    <strong className="text-ink-light">All Brands &amp; Devices:</strong>{" "}
+                    Laptops, desktops, custom PCs, mobile phones, and tablets.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -347,9 +343,8 @@ export function HardwareBridgeAndTriageSection() {
                     aria-hidden="true"
                   />
                   <span>
-                    <strong className="text-ink-light">From Logic Boards to Upgrades:</strong>{" "}
-                    Confirmed laptop chip-level motherboard work, cooling maintenance, SSD/RAM
-                    expansions, and data recovery consultations.
+                    <strong className="text-ink-light">Complete Hardware Care:</strong>{" "}
+                    Chip-level motherboard repair, screens, batteries, cooling, and SSD/RAM upgrades.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -358,10 +353,8 @@ export function HardwareBridgeAndTriageSection() {
                     aria-hidden="true"
                   />
                   <span>
-                    <strong className="text-ink-light">Direct Old Pallavaram Reachability:</strong>{" "}
-                    Speak directly with BLS on {BUSINESS.contacts.primary.displayNumber} or{" "}
-                    {BUSINESS.contacts.secondary.displayNumber}, or walk into Pallava Garden 7 days
-                    a week.
+                    <strong className="text-ink-light">Direct Local Support:</strong>{" "}
+                    Call {BUSINESS.contacts.primary.displayNumber} or visit us in Old Pallavaram 7 days a week.
                   </span>
                 </li>
               </ul>
@@ -382,23 +375,18 @@ export function ProcessAndTrustSection() {
   const enquirySteps = [
     {
       num: "01",
-      title: "Choose Device Category",
-      copy: "Select Laptop, Desktop, Custom PC Build, Mobile, or Tablet—and optionally note the symptom or workload.",
+      title: "Send Your Issue",
+      copy: "Pick your device above and message us on WhatsApp or call us directly.",
     },
     {
       num: "02",
-      title: "Message or Call BLS",
-      copy: `Send your formatted WhatsApp summary or call ${BUSINESS.contacts.primary.displayNumber} directly.`,
+      title: "Quick Shop Check",
+      copy: "Bring your device to Old Pallavaram. We inspect it and confirm options before starting.",
     },
     {
       num: "03",
-      title: "Diagnostic Check-in",
-      copy: "Visit our Old Pallavaram bench so inspection identifies the issue and shares clear options before work proceeds.",
-    },
-    {
-      num: "04",
-      title: "Confirmation & Handover",
-      copy: "Approved repair or build work is completed and verified across relevant subsystems prior to handover.",
+      title: "Repair & Handover",
+      copy: "After your approval, we complete the repair or build, check everything, and hand it back.",
     },
   ] as const;
 
@@ -407,40 +395,40 @@ export function ProcessAndTrustSection() {
       id="how-it-works"
       aria-labelledby="process-heading"
       data-testid="section-process"
-      className="border-b border-border-light bg-surface-white py-16 text-ink-dark sm:py-20 lg:py-24"
+      className="border-b border-border-light bg-surface-white py-14 text-ink-dark sm:py-16"
     >
       <Container>
         <SectionHeading
           headingId="process-heading"
           tone="light"
-          label="HOW THE ENQUIRY WORKFLOW WORKS"
-          title="Direct workshop communication—zero guesswork."
-          description="This flow prepares your enquiry directly with BLS Laptop Service; inspection findings and repair approvals are confirmed with you in person or over phone/WhatsApp."
+          label="HOW IT WORKS"
+          title="Simple, honest repair steps."
+          description="Message us or walk in. We inspect your device first and confirm options with you before any work starts."
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
           {enquirySteps.map((step) => (
             <div
               key={step.num}
-              className="rounded-2xl border border-border-light bg-alabaster p-5 sm:p-6"
+              className="rounded-2xl border border-border-light bg-alabaster p-5"
             >
               <div className="font-mono text-xs font-semibold text-cobalt">STEP {step.num}</div>
               <h3 className="mt-2 font-display text-lg font-semibold text-ink-dark">
                 {step.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-dark-muted">{step.copy}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-dark-muted">{step.copy}</p>
             </div>
           ))}
         </div>
 
         {/* Standard Terms Note */}
-        <div className="mt-6 rounded-xl border border-border-light bg-alabaster/70 p-4 sm:flex sm:items-center sm:justify-between sm:gap-6">
+        <div className="mt-5 rounded-xl border border-border-light bg-alabaster/70 p-4 sm:flex sm:items-center sm:justify-between sm:gap-6">
           <p className="text-xs leading-relaxed text-ink-dark-muted sm:text-sm">
             {BUSINESS.standardProcess.standardTerms[0]}{" "}
             {BUSINESS.standardProcess.standardTerms[2]}
           </p>
           <span className="mt-2 block shrink-0 font-mono text-[11px] text-cobalt sm:mt-0">
-            Standard workshop policy
+            Clear shop policy
           </span>
         </div>
 
@@ -530,9 +518,9 @@ export function LocationSection() {
             <SectionHeading
               headingId="location-heading"
               tone="dark"
-              label="WORKSHOP LOCATION · CHENNAI 600117"
-              title="Visit BLS Laptop Service in Old Pallavaram."
-              description="Walk in with your device during workshop hours or contact us ahead to confirm check-in."
+              label="VISIT US · OLD PALLAVARAM"
+              title="Visit our Old Pallavaram workshop."
+              description="Walk in during shop hours or message us before you visit."
             />
 
             <div className="mt-6 space-y-3 rounded-2xl border border-border-dark bg-obsidian p-5">
@@ -545,11 +533,8 @@ export function LocationSection() {
               <p className="text-sm leading-relaxed text-ink-muted">
                 {BUSINESS.location.fullAddress}
               </p>
-              <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-cyan-bright">
-                <span>Plus Code: {BUSINESS.location.plusCode}</span>
-                <span>
-                  GPS: {BUSINESS.location.coordinates.lat}, {BUSINESS.location.coordinates.lng}
-                </span>
+              <div className="font-mono text-xs text-cyan-bright">
+                <span>Google Maps Plus Code: {BUSINESS.location.plusCode}</span>
               </div>
 
               <div className="flex flex-wrap gap-2.5 pt-2">
@@ -586,13 +571,13 @@ export function LocationSection() {
           <div className="space-y-4 lg:col-span-6">
             <div className="rounded-2xl border border-border-dark bg-obsidian p-6">
               <div className="font-mono text-xs tracking-wider text-cyan-bright uppercase">
-                Voice &amp; WhatsApp Channels
+                Call or WhatsApp
               </div>
 
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="rounded-xl border border-border-dark bg-slate-deep p-4">
                   <div className="font-mono text-[11px] text-whatsapp uppercase">
-                    Primary Line
+                    Primary Number
                   </div>
                   <div className="mt-1 font-mono text-base font-semibold text-ink-light tabular-nums">
                     {BUSINESS.contacts.primary.displayNumber}
@@ -618,7 +603,7 @@ export function LocationSection() {
 
                 <div className="rounded-xl border border-border-dark bg-slate-deep p-4">
                   <div className="font-mono text-[11px] text-cyan-bright uppercase">
-                    Secondary Line
+                    Secondary Number
                   </div>
                   <div className="mt-1 font-mono text-base font-semibold text-ink-light tabular-nums">
                     {BUSINESS.contacts.secondary.displayNumber}
@@ -650,7 +635,7 @@ export function LocationSection() {
 
               <div className="mt-5 border-t border-border-dark pt-4">
                 <div className="font-mono text-[11px] text-ink-muted uppercase">
-                  Nearby Areas Served Around Old Pallavaram
+                  Nearby Areas
                 </div>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {BUSINESS.location.surroundingAreas.map((area) => (
@@ -689,9 +674,9 @@ export function FaqSection() {
             <SectionHeading
               headingId="faq-heading"
               tone="light"
-              label="FREQUENTLY ASKED QUESTIONS"
-              title="Clear answers before you visit or call."
-              description="Verified details on supported devices, enquiry preparation, workshop address, and direct contact lines."
+              label="FAQ"
+              title="Quick answers."
+              description="Everything you need to know before visiting or calling us."
             />
           </div>
           <div className="lg:col-span-8">
@@ -719,11 +704,10 @@ export function FinalCtaSection() {
             id="final-cta-heading"
             className="mx-auto mt-3 max-w-2xl font-display text-3xl font-bold text-ink-light sm:text-4xl"
           >
-            Let’s get your technology moving.
+            Need a quick fix or custom build?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
-            Contact BLS Laptop Service in Old Pallavaram for laptop, desktop, custom PC, mobile and
-            tablet service enquiries.
+            Message us on WhatsApp, call directly, or visit our Old Pallavaram workshop.
           </p>
 
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">

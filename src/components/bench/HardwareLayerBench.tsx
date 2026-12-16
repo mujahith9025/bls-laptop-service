@@ -24,31 +24,31 @@ interface PlaneSpec {
 const PLANES: readonly PlaneSpec[] = [
   {
     id: "display-plane",
-    label: "LAYER 01 · DISPLAY & HINGE CLUTCH",
+    label: "1 · Screen & Hinges",
     modules: ["display", "hinge"],
     compactY: 0,
-    explodedY: -36,
+    explodedY: -22,
   },
   {
     id: "input-thermal-plane",
-    label: "LAYER 02 · INPUT DECK & THERMAL LOOP",
+    label: "2 · Keyboard & Cooling Fan",
     modules: ["keyboard", "cooling"],
     compactY: 0,
-    explodedY: -12,
+    explodedY: -7,
   },
   {
     id: "logic-memory-plane",
-    label: "LAYER 03 · LOGIC BOARD, RAM & NVME",
+    label: "3 · Motherboard, RAM & SSD",
     modules: ["motherboard", "ram", "storage"],
     compactY: 0,
-    explodedY: 14,
+    explodedY: 8,
   },
   {
     id: "power-base-plane",
-    label: "LAYER 04 · LITHIUM CELL BUS & BASE SHELL",
+    label: "4 · Battery & Bottom Case",
     modules: ["battery"],
     compactY: 0,
-    explodedY: 38,
+    explodedY: 23,
   },
 ];
 
@@ -87,7 +87,7 @@ export function HardwareLayerBench({
             )}
           >
             <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{exploded ? "Compact Layer Stack" : "Explode Hardware Stack"}</span>
+            <span>{exploded ? "Compact View" : "Separate Layers"}</span>
           </button>
 
           {selectedModule && (
@@ -95,21 +95,21 @@ export function HardwareLayerBench({
               type="button"
               onClick={onResetOverview}
               data-testid="bench-reset-overview"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border-dark bg-obsidian px-3 py-2 font-mono text-xs text-ink-muted transition-colors hover:border-cyan-bright/50 hover:text-ink-light cursor-pointer touch-manipulation"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border-dark bg-obsidian px-3 py-2 text-xs text-ink-muted transition-colors hover:border-cyan-bright/50 hover:text-ink-light cursor-pointer touch-manipulation"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Overview</span>
+              <span>Show All</span>
             </button>
           )}
         </div>
 
-        <span className="font-mono text-[11px] text-ink-muted" data-testid="bench-active-code">
-          {activeSpec ? `${activeSpec.code} · ${activeSpec.shortLabel}` : "All 4 Architectural Layers"}
+        <span className="text-xs text-ink-muted" data-testid="bench-active-code">
+          {activeSpec ? activeSpec.shortLabel : "Tap any part to highlight"}
         </span>
       </div>
 
       {/* Multi-Plane Interactive Hardware Cutaway Stage */}
-      <div className="relative mt-5 overflow-hidden rounded-xl border border-border-dark bg-obsidian px-3 py-12 sm:px-6 sm:py-14">
+      <div className="relative mt-4 overflow-hidden rounded-xl border border-border-dark bg-obsidian px-3 py-8 sm:px-5 sm:py-9">
         <div className="mx-auto max-w-[540px] space-y-3">
           {PLANES.map((plane) => {
             const focused = isPlaneHighlighted(plane.modules);
@@ -265,8 +265,8 @@ export function HardwareLayerBench({
         </div>
       </div>
 
-      <p className="mt-4 text-center font-mono text-[11px] text-ink-muted">
-        Select any layer node above or module tab beside it to trace subsystem roles and repair options.
+      <p className="mt-3 text-center text-xs text-ink-muted">
+        Select a part above to see common symptoms and repair options.
       </p>
     </div>
   );

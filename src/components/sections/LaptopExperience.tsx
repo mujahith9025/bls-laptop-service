@@ -31,22 +31,22 @@ export function PrecisionHeroSection() {
     >
       <Container>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-          {/* Left Minimal Editorial Hierarchy & Conversion Actions */}
+          {/* Left Crisp Editorial Hierarchy & Conversion Actions */}
           <div className="lg:col-span-5">
             <TechnicalLabel tone="dark">
-              BLS / THE PRECISION BENCH · OLD PALLAVARAM
+              BLS Laptop Service · Old Pallavaram
             </TechnicalLabel>
 
             <h1
               id="hero-heading"
-              className="mt-4 max-w-[14ch] font-display text-[2rem] font-bold leading-[1.06] tracking-[-0.03em] text-ink-light sm:text-5xl lg:text-[3.35rem]"
+              className="mt-4 max-w-[14ch] font-display text-[2rem] font-bold leading-[1.08] tracking-[-0.03em] text-ink-light sm:text-5xl lg:text-[3.25rem]"
             >
-              Precision begins beneath the surface.
+              Fast, honest care for your laptop, PC &amp; phone.
             </h1>
 
-            <p className="mt-4 max-w-[44ch] text-[0.9375rem] leading-relaxed text-ink-muted sm:text-base">
-              All-brand laptop &amp; desktop repair, bespoke custom PC builds, and mobile &amp;
-              tablet service at Pallava Garden, Old Pallavaram.
+            <p className="mt-4 max-w-[42ch] text-[0.9375rem] leading-relaxed text-ink-muted sm:text-base">
+              Chip-level repairs, screens, batteries, speed upgrades, and custom PC builds—all
+              brands serviced in Chennai.
             </p>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -59,22 +59,22 @@ export function PrecisionHeroSection() {
                 data-testid="hero-whatsapp-cta"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span>WhatsApp BLS</span>
+                <span>WhatsApp Us</span>
               </ActionLink>
 
               <ActionLink
-                href="#services"
+                href="#triage"
                 variant="secondary"
                 size="lg"
                 data-testid="hero-explore-cta"
                 onClick={(e) => {
                   e.preventDefault();
-                  document.getElementById("services")?.scrollIntoView({
+                  document.getElementById("triage")?.scrollIntoView({
                     behavior: reducedMotion ? "auto" : "smooth",
                   });
                 }}
               >
-                <span>Explore Services</span>
+                <span>Quick Enquiry</span>
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </ActionLink>
             </div>
@@ -152,9 +152,9 @@ export function HardwareAnatomySection() {
         <SectionHeading
           headingId="anatomy-heading"
           tone="dark"
-          label="INTERACTIVE HARDWARE LAYER X-RAY"
-          title="Explore what’s inside."
-          description="Inspect our illustrative multi-plane laptop architecture to see how core subsystems connect—and pre-fill any component directly into your enquiry brief."
+          label="Laptop Checkup Guide"
+          title="Understand what’s inside your laptop."
+          description="Pick any part below to see common symptoms and add it directly to your WhatsApp enquiry."
         />
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">

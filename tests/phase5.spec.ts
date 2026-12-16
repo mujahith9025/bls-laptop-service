@@ -126,7 +126,9 @@ test.describe("BLS Laptop Service — Phase 5 Website, Routes, SEO & Visual Revi
 
     // All Services Directory (/services)
     await page.goto("/services", { waitUntil: "networkidle" });
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Confirmed hardware service/i);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      /Repairs, upgrades & custom PC builds/i,
+    );
     await expect(page.locator("canvas")).toHaveCount(0);
 
     // 10-14: Each dedicated Service Page
@@ -148,7 +150,7 @@ test.describe("BLS Laptop Service — Phase 5 Website, Routes, SEO & Visual Revi
     // 15. About page
     await page.goto("/about", { waitUntil: "networkidle" });
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      /A dedicated place for technology service/i,
+      /Your local workshop for laptops, PCs & phones/i,
     );
     await page.screenshot({ path: `${SCREENSHOT_DIR}/15-about-page.png` });
 

@@ -114,7 +114,7 @@ export function ServiceCategoryView({ category, detail }: ServiceCategoryViewPro
                     href={`/contact?device=${category.id}`}
                     className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 py-2 font-medium text-cyan-bright hover:underline"
                   >
-                    <span>Prepare detailed enquiry brief</span>
+                    <span>Send a detailed message</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                   {isLaptop && (

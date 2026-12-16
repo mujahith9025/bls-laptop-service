@@ -46,18 +46,18 @@ export function InspectionPanel({
       aria-label="Laptop component inspector"
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-xs tracking-wider text-cyan-bright uppercase">
-          Interactive Component Inspection
+        <span className="text-xs font-semibold text-cyan-bright uppercase tracking-wider">
+          Part Guide
         </span>
         {selectedModule && (
           <button
             type="button"
             onClick={onExitInspection}
             data-testid="exit-inspection"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-border-dark bg-obsidian px-3 py-1.5 font-mono text-[11px] text-ink-muted hover:border-cyan-bright/50 hover:text-ink-light cursor-pointer touch-manipulation"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-border-dark bg-obsidian px-3 py-1.5 text-xs text-ink-muted hover:border-cyan-bright/50 hover:text-ink-light cursor-pointer touch-manipulation"
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />
-            <span>Exit Inspection</span>
+            <span>Reset</span>
           </button>
         )}
       </div>
@@ -76,14 +76,7 @@ export function InspectionPanel({
         aria-live="polite"
         className="mt-4 border-t border-border-dark pt-4"
       >
-        <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-xs text-gold-precision">{activeSpec.code}</span>
-          <span className="font-mono text-[11px] text-ink-muted">
-            Illustrative architecture
-          </span>
-        </div>
-
-        <h3 className="mt-1 font-display text-xl font-semibold text-ink-light">
+        <h3 className="font-display text-xl font-semibold text-ink-light">
           {activeSpec.name}
         </h3>
         <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
@@ -103,18 +96,13 @@ export function InspectionPanel({
         </ul>
 
         <div className="mt-3.5 rounded-xl border border-cobalt/50 bg-cobalt/15 px-3.5 py-2.5">
-          <div className="font-mono text-[10px] tracking-wider text-cyan-bright uppercase">
-            Related Confirmed Service
+          <div className="text-[11px] font-medium text-cyan-bright">
+            Service we provide
           </div>
           <div className="mt-0.5 text-sm font-medium text-ink-light">
             {activeSpec.confirmedService}
           </div>
         </div>
-
-        <p className="mt-2.5 text-[11px] text-ink-muted">
-          Illustrative internal hardware architecture: exact component layout varies by laptop
-          brand and model.
-        </p>
       </div>
 
       <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">

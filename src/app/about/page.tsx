@@ -41,15 +41,14 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
-                <TechnicalLabel tone="dark">BLS — THE PRECISION BENCH</TechnicalLabel>
+                <TechnicalLabel tone="dark">OLD PALLAVARAM · CHENNAI</TechnicalLabel>
                 <h1 className="mt-4 font-display text-3xl font-bold leading-tight text-ink-light sm:text-5xl">
-                  A dedicated place for technology service.
+                  Your local workshop for laptops, PCs &amp; phones.
                 </h1>
-                <p className="mt-4 max-w-[58ch] text-[0.9375rem] leading-relaxed text-ink-muted sm:text-base">
-                  BLS Laptop Service operates from Pallava Garden in Old Pallavaram, Chennai—bringing
-                  practical multi-device diagnostics, chip-level laptop &amp; desktop capability,
-                  tailored custom PC assembly, and all-brand mobile &amp; tablet care together in one
-                  accessible neighborhood workshop.
+                <p className="mt-4 max-w-[54ch] text-[0.9375rem] leading-relaxed text-ink-muted sm:text-base">
+                  Located in Pallava Garden, Old Pallavaram, we handle chip-level laptop &amp;
+                  desktop repairs, custom PC builds, and all-brand mobile &amp; tablet service under
+                  one roof.
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-3">
