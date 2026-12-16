@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/Container";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { ContactEnquirySlot } from "@/components/sections/ContactEnquirySlot";
 import { EnquiryBuilder } from "@/components/sections/EnquiryBuilder";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ActionLink } from "@/components/ui/Button";
@@ -12,7 +13,6 @@ import { TechnicalLabel } from "@/components/ui/TechnicalLabel";
 import { BUSINESS } from "@/data/business";
 import { buildWhatsAppUrl, getMapsDirectionsUrl, getPhoneHref } from "@/lib/contact";
 import { buildBreadcrumbJsonLd, buildRouteMetadata } from "@/lib/seo";
-import type { DeviceCategoryId } from "@/types/business";
 
 export const metadata = buildRouteMetadata({
   title: "Contact & Visit Workshop in Old Pallavaram | BLS Laptop Service",
@@ -21,32 +21,7 @@ export const metadata = buildRouteMetadata({
   path: "/contact",
 });
 
-const VALID_CATEGORIES = new Set<DeviceCategoryId>([
-  "laptop",
-  "desktop",
-  "custom-pc",
-  "mobile",
-  "tablet",
-]);
-
-interface ContactPageProps {
-  searchParams: Promise<{ device?: string }>;
-}
-
-async function ContactEnquirySlot({
-  searchParams,
-}: {
-  searchParams: Promise<{ device?: string }>;
-}) {
-  const params = await searchParams;
-  const rawDevice = params.device as DeviceCategoryId | undefined;
-  const initialCategory: DeviceCategoryId =
-    rawDevice && VALID_CATEGORIES.has(rawDevice) ? rawDevice : "laptop";
-
-  return <EnquiryBuilder initialCategory={initialCategory} headingAs="h2" />;
-}
-
-export default function ContactPage({ searchParams }: ContactPageProps) {
+export default function ContactPage() {
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: "Contact", href: "/contact" },
@@ -194,7 +169,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
               {/* Right: Client-Side Enquiry Builder */}
               <div className="lg:col-span-7">
                 <Suspense fallback={<EnquiryBuilder initialCategory="laptop" headingAs="h2" />}>
-                  <ContactEnquirySlot searchParams={searchParams} />
+                  <ContactEnquirySlot />
                 </Suspense>
               </div>
             </div>

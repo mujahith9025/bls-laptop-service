@@ -5,13 +5,13 @@ const isProd = process.env.NODE_ENV === "production";
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   isProd
-    ? "script-src 'self' 'unsafe-inline'"
-    : "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+    ? "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com"
+    : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data:",
   "font-src 'self' data:",
-  "connect-src 'self' blob: data:",
-  "worker-src 'self' blob:",
+  "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+  "worker-src 'none'",
   "object-src 'none'",
   "frame-ancestors 'self'",
   "base-uri 'self'",
@@ -28,7 +28,7 @@ const SECURITY_HEADERS = [
     ? [
         {
           key: "Strict-Transport-Security",
-          value: "max-age=63072000; includeSubDomains",
+          value: "max-age=63072000; includeSubDomains; preload",
         },
       ]
     : []),
@@ -37,6 +37,9 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   async headers() {
     return [
       {

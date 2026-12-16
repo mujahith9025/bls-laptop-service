@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { BUSINESS } from "@/data/business";
 import { buildLocalBusinessJsonLd, getMetadataBase } from "@/lib/seo";
 import "./globals.css";
@@ -64,6 +66,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const localBusinessJsonLd = buildLocalBusinessJsonLd();
+  const isVercelRuntime = Boolean(process.env.VERCEL);
 
   return (
     <html
@@ -82,6 +85,8 @@ export default function RootLayout({
           Skip to main content
         </a>
         {children}
+        {isVercelRuntime && <Analytics />}
+        {isVercelRuntime && <SpeedInsights />}
       </body>
     </html>
   );
