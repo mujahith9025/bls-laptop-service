@@ -5,10 +5,12 @@ import { ArrowDownRight, MapPin, MessageCircle, Phone, Star } from "lucide-react
 import { HardwareLayerBench } from "@/components/bench/HardwareLayerBench";
 import { PrecisionWorkbenchHero } from "@/components/bench/PrecisionWorkbenchHero";
 import { Container } from "@/components/layout/Container";
+import { SafeCareGuide } from "@/components/sections/SafeCareGuide";
 import { ActionLink } from "@/components/ui/Button";
 import { InspectionPanel } from "@/components/ui/InspectionPanel";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TechnicalLabel } from "@/components/ui/TechnicalLabel";
+import { WorkshopStatusBadge } from "@/components/ui/WorkshopStatusBadge";
 import { BUSINESS } from "@/data/business";
 import { ANATOMY_MODULES } from "@/data/laptop-components";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -100,6 +102,7 @@ export function PrecisionHeroSection() {
                   {BUSINESS.reviewSnapshot.rating} ({BUSINESS.reviewSnapshot.reviewCount})
                 </span>
               </span>
+              <WorkshopStatusBadge variant="inline" />
             </div>
           </div>
 
@@ -174,6 +177,8 @@ export function HardwareAnatomySection() {
             />
           </div>
         </div>
+
+        <SafeCareGuide />
       </Container>
     </section>
   );

@@ -5,6 +5,7 @@ import { Container } from "@/components/layout/Container";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { WorkshopGallery } from "@/components/sections/WorkshopGallery";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ActionLink } from "@/components/ui/Button";
 import { TechnicalLabel } from "@/components/ui/TechnicalLabel";
@@ -162,6 +163,12 @@ export default function AboutPage() {
                 Go to Contact &amp; Directions
               </Link>
             </div>
+          </Container>
+        </section>
+
+        <section className="border-b border-border-dark bg-slate-deep py-12 text-ink-light sm:py-16">
+          <Container>
+            <WorkshopGallery variant="grid-4" className="mt-0" />
           </Container>
         </section>
       </main>

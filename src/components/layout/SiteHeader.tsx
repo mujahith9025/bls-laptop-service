@@ -97,10 +97,20 @@ export function SiteHeader() {
           {/* Desktop Primary CTA + Mobile Controls */}
           <div className="flex items-center gap-2">
             <div className="hidden md:flex md:items-center md:gap-2">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="header-whatsapp-cta"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-whatsapp/45 bg-whatsapp/10 px-3.5 py-2 text-sm font-semibold text-whatsapp transition-colors hover:bg-whatsapp/20"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden lg:inline">WhatsApp</span>
+              </a>
               <Link
                 href="/contact"
                 data-testid="header-enquire-cta"
-                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-cobalt-hover/60 bg-cobalt-action px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-cobalt-hover/60 bg-cobalt-action px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover"
               >
                 <span>Enquire / Visit</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

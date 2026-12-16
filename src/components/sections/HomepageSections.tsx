@@ -22,6 +22,9 @@ import { ActionLink } from "@/components/ui/Button";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { WorkshopGallery } from "@/components/sections/WorkshopGallery";
+import { WorkshopMapEmbed } from "@/components/ui/WorkshopMapEmbed";
+import { WorkshopStatusBadge } from "@/components/ui/WorkshopStatusBadge";
 import { BUSINESS } from "@/data/business";
 import { BLS_FAQS } from "@/data/faq";
 import { buildWhatsAppUrl, getMapsDirectionsUrl, getPhoneHref } from "@/lib/contact";
@@ -504,7 +507,7 @@ export function ProcessAndTrustSection() {
               All Brands Serviced
             </div>
             <p className="mt-1 text-xs leading-relaxed text-ink-dark-muted">
-              Laptops, desktops, custom PCs, smartphones, and tablets across major manufacturers.
+              Apple MacBook, Dell, HP, Lenovo, Asus, Acer, MSI, iPhone, Samsung, OnePlus, iPad &amp; custom towers.
             </p>
           </div>
         </div>
@@ -533,8 +536,11 @@ export function LocationSection() {
             />
 
             <div className="mt-6 space-y-3 rounded-2xl border border-border-dark bg-obsidian p-5">
-              <div className="font-display text-base font-semibold text-ink-light">
-                {BUSINESS.identity.name}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-display text-base font-semibold text-ink-light">
+                  {BUSINESS.identity.name}
+                </div>
+                <WorkshopStatusBadge variant="pill" />
               </div>
               <p className="text-sm leading-relaxed text-ink-muted">
                 {BUSINESS.location.fullAddress}
@@ -565,11 +571,18 @@ export function LocationSection() {
                   tone="dark"
                   testId="copy-address-btn"
                 />
+                <CopyButton
+                  text={BUSINESS.contacts.primary.displayNumber}
+                  label="Copy Number"
+                  copiedLabel="Number Copied"
+                  tone="dark"
+                  testId="copy-phone-btn"
+                />
               </div>
             </div>
           </div>
 
-          {/* Right Column: Direct Phone & WhatsApp Panel + Area Coverage */}
+          {/* Right Column: Direct Phone & WhatsApp Panel + On-Demand Map */}
           <div className="space-y-4 lg:col-span-6">
             <div className="rounded-2xl border border-border-dark bg-obsidian p-6">
               <div className="font-mono text-xs tracking-wider text-cyan-bright uppercase">
@@ -651,8 +664,12 @@ export function LocationSection() {
                 </div>
               </div>
             </div>
+
+            <WorkshopMapEmbed />
           </div>
         </div>
+
+        <WorkshopGallery variant="strip-3" className="mt-10 border-t border-border-dark pt-8" />
       </Container>
     </section>
   );

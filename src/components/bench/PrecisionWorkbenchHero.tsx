@@ -94,7 +94,7 @@ export function PrecisionWorkbenchHero({ reducedMotion }: PrecisionWorkbenchHero
 
       {/* Category Switcher Pills */}
       <div
-        className="flex gap-1.5 overflow-x-auto border-b border-border-dark/80 bg-obsidian/50 px-3 py-2 sm:px-4"
+        className="flex flex-wrap gap-1.5 border-b border-border-dark/80 bg-obsidian/50 px-3 py-2 sm:px-4"
         role="tablist"
         aria-label="Preview hardware platform architecture"
       >

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Layers, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ServiceDiagram } from "@/components/brand/ServiceDiagram";
@@ -5,6 +6,8 @@ import { Container } from "@/components/layout/Container";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { CustomPcConfigurator } from "@/components/sections/CustomPcConfigurator";
+import { WORKSHOP_PHOTOS } from "@/components/sections/WorkshopGallery";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ActionLink } from "@/components/ui/Button";
 import { TechnicalLabel } from "@/components/ui/TechnicalLabel";
@@ -51,6 +54,14 @@ export function ServiceCategoryView({ category, detail }: ServiceCategoryViewPro
 
   const isLaptop = category.id === "laptop";
   const otherCategories = BUSINESS.serviceCategories.filter((c) => c.id !== category.id);
+  const categoryPhoto =
+    category.id === "laptop"
+      ? WORKSHOP_PHOTOS[1]
+      : category.id === "desktop"
+        ? WORKSHOP_PHOTOS[3]
+        : category.id === "mobile"
+          ? WORKSHOP_PHOTOS[4]
+          : null;
 
   return (
     <div className="flex min-h-screen flex-col bg-obsidian text-ink-light">
@@ -118,7 +129,7 @@ export function ServiceCategoryView({ category, detail }: ServiceCategoryViewPro
                 </div>
               </div>
 
-              <div className="lg:col-span-6">
+              <div className="space-y-4 lg:col-span-6">
                 <div className="rounded-2xl border border-border-dark bg-slate-deep p-4 sm:p-5">
                   <ServiceDiagram category={category.id} title={detail.diagramTitle} />
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1">
@@ -128,6 +139,25 @@ export function ServiceCategoryView({ category, detail }: ServiceCategoryViewPro
                     <span className="text-xs text-ink-muted">{detail.diagramSubtitle}</span>
                   </div>
                 </div>
+                {categoryPhoto && (
+                  <figure className="overflow-hidden rounded-2xl border border-border-dark bg-slate-deep">
+                    <div className="relative aspect-[16/9] w-full bg-obsidian">
+                      <Image
+                        src={categoryPhoto.src}
+                        alt={categoryPhoto.alt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className={`object-cover ${categoryPhoto.objectPosition ?? "object-center"}`}
+                      />
+                    </div>
+                    <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs">
+                      <span className="font-medium text-ink-light">{categoryPhoto.title}</span>
+                      <span className="font-mono text-[10px] text-ink-muted">
+                        BLS Google Maps Workshop Photo
+                      </span>
+                    </figcaption>
+                  </figure>
+                )}
               </div>
             </div>
           </Container>
@@ -249,6 +279,9 @@ export function ServiceCategoryView({ category, detail }: ServiceCategoryViewPro
             </div>
           </Container>
         </section>
+
+        {/* Bespoke Configurator on Custom PC Builds page */}
+        {category.id === "custom-pc" && <CustomPcConfigurator />}
 
         {/* Other Services Cross-Links + Direct Workshop Banner */}
         <section className="bg-slate-deep py-12 text-ink-light sm:py-14">

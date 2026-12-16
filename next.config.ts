@@ -13,6 +13,7 @@ const CONTENT_SECURITY_POLICY = [
   "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com",
   "worker-src 'none'",
   "object-src 'none'",
+  "frame-src 'self' https://maps.google.com https://www.google.com",
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self' https://wa.me",

@@ -10,6 +10,8 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ActionLink } from "@/components/ui/Button";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { TechnicalLabel } from "@/components/ui/TechnicalLabel";
+import { WorkshopMapEmbed } from "@/components/ui/WorkshopMapEmbed";
+import { WorkshopStatusBadge } from "@/components/ui/WorkshopStatusBadge";
 import { BUSINESS } from "@/data/business";
 import { buildWhatsAppUrl, getMapsDirectionsUrl, getPhoneHref } from "@/lib/contact";
 import { buildBreadcrumbJsonLd, buildRouteMetadata } from "@/lib/seo";
@@ -114,8 +116,11 @@ export default function ContactPage() {
                 </div>
 
                 <div className="rounded-2xl border border-border-dark bg-slate-deep p-6">
-                  <div className="font-mono text-xs text-gold-precision uppercase">
-                    Workshop Location &amp; Hours
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-mono text-xs text-gold-precision uppercase">
+                      Workshop Location &amp; Hours
+                    </div>
+                    <WorkshopStatusBadge variant="pill" />
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-ink-light">
                     {BUSINESS.location.fullAddress}
@@ -164,6 +169,8 @@ export default function ContactPage() {
                     </span>
                   </div>
                 </div>
+
+                <WorkshopMapEmbed />
               </div>
 
               {/* Right: Client-Side Enquiry Builder */}

@@ -237,5 +237,26 @@ test.describe("BLS Laptop Service — Phase 5 Website, Routes, SEO & Visual Revi
       "true",
     );
     await expect(page.getByTestId("enquiry-prepared-status")).toBeVisible();
+
+    // 5. Real Google Maps workshop photos, live IST status badge, on-demand map & safe care guide
+    await expect(page.getByTestId("workshop-status-inline")).toBeVisible();
+    await expect(page.getByTestId("safe-care-guide")).toBeVisible();
+    await page.getByTestId("care-tab-liquid-spill").click();
+    await page.getByTestId("care-prefill-btn").click();
+    await expect(page.getByTestId("triage-chip-broken-hinge-or-liquid-spill")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(page.getByTestId("workshop-gallery")).toBeVisible();
+    await page.getByTestId("load-workshop-map-btn").click();
+    await expect(page.locator("[data-testid='workshop-map-card'] iframe")).toBeVisible();
+
+    // 6. Dedicated Custom PC Configurator on /services/custom-pc-builds
+    await page.goto("/services/custom-pc-builds", { waitUntil: "networkidle" });
+    await expect(page.getByTestId("custom-pc-configurator")).toBeVisible();
+    await expect(page.getByTestId("custom-pc-whatsapp-submit")).toHaveAttribute(
+      "href",
+      /https:\/\/wa\.me\/919789860286\?text=.*Custom%20PC%20Builds/,
+    );
   });
 });
