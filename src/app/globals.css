@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   BLS Laptop Service — Three-Layer Design Token System
+   Source of truth: docs/design-tokens.json & docs/design-system.md
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ── Layer 1: Primitive Tokens ─────────────────────────────────────────── */
+  --primitive-obsidian-950: #060911;
+  --primitive-obsidian-900: #0d1320;
+  --primitive-obsidian-800: #151e30;
+  --primitive-obsidian-700: #1e293b;
+
+  --primitive-cobalt-900: #082c57;
+  --primitive-cobalt-800: #0d4a8f;
+  --primitive-cobalt-600: #1d6fd1;
+  --primitive-cobalt-500: #2582ec;
+
+  --primitive-cyan-600: #0095d9;
+  --primitive-cyan-400: #22b8f0;
+  --primitive-cyan-200: #bae6fd;
+
+  --primitive-gold-700: #9a7400;
+  --primitive-gold-400: #f2c924;
+  --primitive-gold-200: #fde68a;
+
+  --primitive-alabaster-50: #ffffff;
+  --primitive-alabaster-100: #f4f6fa;
+  --primitive-alabaster-200: #dce3ee;
+  --primitive-alabaster-400: #9aa8c0;
+  --primitive-alabaster-600: #475569;
+  --primitive-alabaster-900: #0b1220;
+
+  --primitive-emerald-400: #10b981;
+  --primitive-emerald-700: #047857;
+  --primitive-amber-500: #f59e0b;
+  --primitive-amber-700: #b45309;
+  --primitive-red-400: #f87171;
+  --primitive-red-600: #dc2626;
+
+  --primitive-radius-xs: 0.25rem;
+  --primitive-radius-sm: 0.5rem;
+  --primitive-radius-md: 0.75rem;
+  --primitive-radius-lg: 1rem;
+  --primitive-radius-xl: 1.25rem;
+  --primitive-radius-full: 9999px;
+
+  --primitive-duration-instant: 120ms;
+  --primitive-duration-fast: 220ms;
+  --primitive-duration-normal: 420ms;
+  --primitive-duration-slow: 750ms;
+  --primitive-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --primitive-container-max: 1320px;
+
+  /* ── Layer 2: Semantic Tokens ──────────────────────────────────────────── */
+  --color-bg-primary: var(--primitive-obsidian-950);
+  --color-bg-secondary: var(--primitive-obsidian-900);
+  --color-bg-light-primary: var(--primitive-alabaster-100);
+  --color-bg-light-secondary: var(--primitive-alabaster-50);
+
+  --color-surface-default: var(--primitive-obsidian-900);
+  --color-surface-elevated: var(--primitive-obsidian-800);
+  --color-surface-light-card: var(--primitive-alabaster-50);
+
+  --color-text-primary: var(--primitive-alabaster-100);
+  --color-text-secondary: var(--primitive-alabaster-400);
+  --color-text-light-primary: var(--primitive-alabaster-900);
+  --color-text-light-secondary: var(--primitive-alabaster-600);
+  --color-text-on-bright-accent: var(--primitive-obsidian-950);
+  --color-text-on-cobalt: var(--primitive-alabaster-50);
+
+  --color-brand-primary: var(--primitive-cobalt-800);
+  --color-brand-interactive: var(--primitive-cobalt-600);
+  --color-brand-interactive-hover: var(--primitive-cobalt-500);
+  --color-brand-secondary: var(--primitive-cyan-600);
+  --color-brand-highlight: var(--primitive-cyan-400);
+  --color-brand-accent-dark: var(--primitive-gold-400);
+  --color-brand-accent-light: var(--primitive-gold-700);
+
+  --color-border-subtle: var(--primitive-obsidian-700);
+  --color-border-subtle-light: var(--primitive-alabaster-200);
+  --color-border-active: var(--primitive-cyan-400);
+
+  --color-whatsapp-dark: var(--primitive-emerald-400);
+  --color-whatsapp-light: var(--primitive-emerald-700);
+  --color-warning-dark: var(--primitive-amber-500);
+  --color-error-dark: var(--primitive-red-400);
+
+  /* ── Layer 3: Component Tokens ─────────────────────────────────────────── */
+  --navbar-height-desktop: 72px;
+  --navbar-height-mobile: 64px;
+  --navbar-bg: rgba(6, 9, 17, 0.86);
+
+  --button-radius: var(--primitive-radius-sm);
+  --anatomy-panel-bg: var(--color-surface-default);
+  --anatomy-panel-border: var(--color-border-subtle);
+  --anatomy-panel-radius: var(--primitive-radius-lg);
+}
+
+@theme inline {
+  --color-obsidian: var(--color-bg-primary);
+  --color-slate-deep: var(--color-bg-secondary);
+  --color-charcoal-elevated: var(--color-surface-elevated);
+  --color-alabaster: var(--color-bg-light-primary);
+  --color-surface-white: var(--color-surface-light-card);
+  --color-cobalt: var(--color-brand-primary);
+  --color-cobalt-action: var(--color-brand-interactive);
+  --color-cobalt-hover: var(--color-brand-interactive-hover);
+  --color-cyan-signal: var(--color-brand-secondary);
+  --color-cyan-bright: var(--color-brand-highlight);
+  --color-gold-precision: var(--color-brand-accent-dark);
+  --color-gold-deep: var(--color-brand-accent-light);
+  --color-ink-light: var(--color-text-primary);
+  --color-ink-muted: var(--color-text-secondary);
+  --color-ink-dark: var(--color-text-light-primary);
+  --color-ink-dark-muted: var(--color-text-light-secondary);
+  --color-border-dark: var(--color-border-subtle);
+  --color-border-light: var(--color-border-subtle-light);
+  --color-whatsapp: var(--color-whatsapp-dark);
+
+  --font-display: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ── Global Baseline ──────────────────────────────────────────────────────── */
+html,
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+[id] {
+  scroll-margin-top: 88px;
+}
+
+/* Visible cyan keyboard focus ring */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand-highlight);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Precision Bench radial engineering grid */
+.precision-grid-bg {
+  background-image:
+    radial-gradient(circle at 68% 42%, rgba(13, 74, 143, 0.28) 0%, rgba(6, 9, 17, 0) 58%),
+    radial-gradient(circle at 74% 38%, rgba(34, 184, 240, 0.1) 0%, rgba(6, 9, 17, 0) 42%),
+    linear-gradient(to right, rgba(34, 184, 240, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 184, 240, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

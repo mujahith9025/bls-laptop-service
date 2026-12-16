@@ -1,0 +1,156 @@
+import { BUSINESS } from "@/data/business";
+import type { AnatomyModuleId, CameraPresetId } from "@/types/business";
+import type { CameraPresetConfig, StorySceneSpec } from "@/types/laptop";
+
+export const CAMERA_PRESETS: Record<CameraPresetId, CameraPresetConfig> = {
+  "full-chassis": {
+    id: "full-chassis",
+    label: "Full Chassis",
+    position: [2.85, 2.08, 4.35],
+    mobilePosition: [3.0, 2.25, 4.95],
+    target: [0, 0.45, -0.15],
+    mobileTarget: [0, 0.44, -0.15],
+    fov: 37,
+    mobileFov: 41,
+    minDistance: 3.1,
+    maxDistance: 7.2,
+  },
+  "thermal-fan": {
+    id: "thermal-fan",
+    label: "Thermal System",
+    position: [-1.75, 2.28, 2.25],
+    mobilePosition: [-1.55, 2.5, 2.9],
+    target: [-0.42, 0.24, -0.34],
+    mobileTarget: [-0.28, 0.24, -0.26],
+    fov: 34,
+    mobileFov: 38,
+    minDistance: 2.5,
+    maxDistance: 5.8,
+  },
+  "logic-board": {
+    id: "logic-board",
+    label: "Logic Board",
+    position: [0.48, 2.72, 2.05],
+    mobilePosition: [0.35, 2.95, 2.72],
+    target: [0.05, 0.16, -0.12],
+    mobileTarget: [0.0, 0.16, -0.1],
+    fov: 34,
+    mobileFov: 38,
+    minDistance: 2.5,
+    maxDistance: 5.8,
+  },
+  "display-hinge": {
+    id: "display-hinge",
+    label: "Display & Hinge",
+    position: [2.75, 1.48, 2.55],
+    mobilePosition: [2.85, 1.68, 3.25],
+    target: [0, 0.72, -0.68],
+    mobileTarget: [0, 0.68, -0.58],
+    fov: 35,
+    mobileFov: 39,
+    minDistance: 2.7,
+    maxDistance: 6.2,
+  },
+  "exploded-overview": {
+    id: "exploded-overview",
+    label: "Exploded Overview",
+    position: [3.25, 2.68, 4.55],
+    mobilePosition: [3.45, 2.85, 5.25],
+    target: [0, 0.58, -0.1],
+    mobileTarget: [0, 0.58, -0.1],
+    fov: 38,
+    mobileFov: 42,
+    minDistance: 3.1,
+    maxDistance: 7.6,
+  },
+};
+
+export const CAMERA_PRESET_ORDER: readonly CameraPresetId[] = [
+  "full-chassis",
+  "thermal-fan",
+  "logic-board",
+  "display-hinge",
+  "exploded-overview",
+];
+
+export const STORY_SCENES: readonly StorySceneSpec[] = [
+  {
+    id: "precision-reveal",
+    index: 0,
+    code: "SCENE 01",
+    anchor: "hero",
+    headline: "Precision begins beneath the surface.",
+    copy: "Professional laptop, desktop, custom PC, mobile and tablet service in Old Pallavaram, Chennai.",
+    cameraPreset: "full-chassis",
+    explodeTarget: 0,
+    lidAngle: 1.7,
+    emphasisModule: null,
+  },
+  {
+    id: "built-from-precision",
+    index: 1,
+    code: "SCENE 02",
+    anchor: "precision-inside",
+    headline: "Every component has a purpose.",
+    copy: "Beneath the machined aluminum shell, display, input deck, cooling, memory, power and logic layers align within tight tolerances.",
+    cameraPreset: "exploded-overview",
+    explodeTarget: 0.76,
+    lidAngle: 1.9,
+    emphasisModule: null,
+  },
+  {
+    id: "cooling-system",
+    index: 2,
+    code: "SCENE 03",
+    anchor: "cooling-story",
+    headline: "Thermal performance starts with intelligent design.",
+    copy: "Copper heat pipes pull heat away from core silicon toward radial fan fins and rear exhaust vents to maintain steady operation.",
+    cameraPreset: "thermal-fan",
+    explodeTarget: 0.52,
+    lidAngle: 1.92,
+    emphasisModule: "cooling",
+  },
+  {
+    id: "logic-board",
+    index: 3,
+    code: "SCENE 04",
+    anchor: "logic-board-story",
+    headline: "Precision engineering connects every part.",
+    copy: "Power stages, micro-controllers, memory slots and storage connectors meet on the multi-layer logic board.",
+    cameraPreset: "logic-board",
+    explodeTarget: 0.48,
+    lidAngle: 1.92,
+    emphasisModule: "motherboard",
+  },
+  {
+    id: "components-matter",
+    index: 4,
+    code: "SCENE 05",
+    anchor: "anatomy",
+    headline: "Understand your machine, one component at a time.",
+    copy: "Select any hardware layer in the bench or module list to inspect its role and exit inspection anytime.",
+    cameraPreset: "exploded-overview",
+    explodeTarget: 0.88,
+    lidAngle: 1.94,
+    emphasisModule: null,
+  },
+  {
+    id: "complete-machine",
+    index: 5,
+    code: "SCENE 06",
+    anchor: "complete-machine",
+    headline: "Care for every connection. Respect every component.",
+    copy: "Professional laptop, desktop, custom PC, mobile and tablet service in Old Pallavaram, Chennai.",
+    cameraPreset: "full-chassis",
+    explodeTarget: 0,
+    lidAngle: 1.72,
+    emphasisModule: null,
+  },
+];
+
+export const ANATOMY_MODULES = BUSINESS.anatomyModules;
+
+export function getAnatomyModule(id: AnatomyModuleId | null) {
+  if (!id) return null;
+  return ANATOMY_MODULES.find((mod) => mod.id === id) ?? null;
+}

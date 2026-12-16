@@ -1,0 +1,255 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "meta": {
+    "brand": "BLS Laptop Service",
+    "concept": "The Precision Bench",
+    "version": "1.0.0",
+    "phase": "Phase 2"
+  },
+  "primitive": {
+    "color": {
+      "obsidian": {
+        "950": "#060911",
+        "900": "#0D1320",
+        "800": "#151E30",
+        "700": "#1E293B"
+      },
+      "cobalt": {
+        "900": "#082C57",
+        "800": "#0D4A8F",
+        "600": "#1D6FD1",
+        "500": "#2582EC"
+      },
+      "cyan": {
+        "600": "#0095D9",
+        "400": "#22B8F0",
+        "200": "#BAE6FD"
+      },
+      "gold": {
+        "700": "#9A7400",
+        "400": "#F2C924",
+        "200": "#FDE68A"
+      },
+      "alabaster": {
+        "50": "#FFFFFF",
+        "100": "#F4F6FA",
+        "200": "#DCE3EE",
+        "400": "#9AA8C0",
+        "600": "#475569",
+        "900": "#0B1220"
+      },
+      "status": {
+        "emerald400": "#10B981",
+        "emerald700": "#047857",
+        "amber500": "#F59E0B",
+        "amber700": "#B45309",
+        "red400": "#F87171",
+        "red600": "#DC2626"
+      },
+      "hardware3d": {
+        "anodizedBody": "#141923",
+        "machinedBevel": "#8B95A5",
+        "pcbCobalt": "#0B274C",
+        "copperHeatpipe": "#B86B3B",
+        "keycapMatte": "#161B24",
+        "displayGlass": "#04070D",
+        "batteryCell": "#1A2232",
+        "siliconDie": "#2A3447"
+      }
+    },
+    "fontFamily": {
+      "display": "'Space Grotesk', system-ui, -apple-system, sans-serif",
+      "sans": "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
+      "mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace"
+    },
+    "fontWeight": {
+      "regular": "400",
+      "medium": "500",
+      "semibold": "600",
+      "bold": "700"
+    },
+    "fontSize": {
+      "xs": "0.75rem",
+      "sm": "0.875rem",
+      "base": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.25rem",
+      "2xl": "1.5rem",
+      "3xl": "1.875rem",
+      "4xl": "2.25rem",
+      "5xl": "3rem",
+      "6xl": "3.75rem"
+    },
+    "space": {
+      "1": "0.25rem",
+      "2": "0.5rem",
+      "3": "0.75rem",
+      "4": "1rem",
+      "5": "1.25rem",
+      "6": "1.5rem",
+      "8": "2rem",
+      "10": "2.5rem",
+      "12": "3rem",
+      "16": "4rem",
+      "20": "5rem",
+      "24": "6rem",
+      "32": "8rem"
+    },
+    "radius": {
+      "none": "0px",
+      "xs": "0.25rem",
+      "sm": "0.5rem",
+      "md": "0.75rem",
+      "lg": "1rem",
+      "xl": "1.25rem",
+      "full": "9999px"
+    },
+    "shadow": {
+      "subtle": "0 1px 2px rgba(6, 9, 17, 0.08)",
+      "cardLight": "0 8px 24px rgba(11, 18, 32, 0.06)",
+      "cardDark": "0 16px 40px rgba(0, 0, 0, 0.45)",
+      "focusCyan": "0 0 0 3px rgba(34, 184, 240, 0.45)"
+    },
+    "motion": {
+      "duration": {
+        "instant": "120ms",
+        "fast": "220ms",
+        "normal": "420ms",
+        "slow": "750ms",
+        "camera": "950ms"
+      },
+      "easing": {
+        "standard": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "linear": "linear"
+      }
+    },
+    "zIndex": {
+      "base": 0,
+      "canvas": 10,
+      "content": 20,
+      "stickyBar": 40,
+      "navbar": 50,
+      "modal": 60
+    },
+    "container": {
+      "max": "1320px",
+      "prose": "64ch"
+    }
+  },
+  "semantic": {
+    "color": {
+      "background": {
+        "primary": "{primitive.color.obsidian.950}",
+        "secondary": "{primitive.color.obsidian.900}",
+        "lightPrimary": "{primitive.color.alabaster.100}",
+        "lightSecondary": "{primitive.color.alabaster.50}"
+      },
+      "surface": {
+        "default": "{primitive.color.obsidian.900}",
+        "elevated": "{primitive.color.obsidian.800}",
+        "lightCard": "{primitive.color.alabaster.50}"
+      },
+      "text": {
+        "primary": "{primitive.color.alabaster.100}",
+        "secondary": "{primitive.color.alabaster.400}",
+        "lightPrimary": "{primitive.color.alabaster.900}",
+        "lightSecondary": "{primitive.color.alabaster.600}",
+        "onBrightAccent": "{primitive.color.obsidian.950}",
+        "onCobalt": "{primitive.color.alabaster.50}"
+      },
+      "brand": {
+        "primary": "{primitive.color.cobalt.800}",
+        "primaryInteractive": "{primitive.color.cobalt.600}",
+        "secondary": "{primitive.color.cyan.600}",
+        "highlight": "{primitive.color.cyan.400}",
+        "accentDark": "{primitive.color.gold.400}",
+        "accentLight": "{primitive.color.gold.700}"
+      },
+      "border": {
+        "subtle": "{primitive.color.obsidian.700}",
+        "subtleLight": "{primitive.color.alabaster.200}",
+        "active": "{primitive.color.cyan.400}"
+      },
+      "interactive": {
+        "hover": "{primitive.color.obsidian.800}",
+        "focusRing": "{primitive.color.cyan.400}",
+        "whatsapp": "{primitive.color.status.emerald400}",
+        "whatsappLight": "{primitive.color.status.emerald700}",
+        "warning": "{primitive.color.status.amber500}",
+        "error": "{primitive.color.status.red400}"
+      }
+    },
+    "motion": {
+      "duration": {
+        "micro": "{primitive.motion.duration.instant}",
+        "ui": "{primitive.motion.duration.fast}",
+        "normal": "{primitive.motion.duration.normal}",
+        "camera": "{primitive.motion.duration.camera}"
+      },
+      "ease": {
+        "premium": "{primitive.motion.easing.standard}"
+      }
+    }
+  },
+  "component": {
+    "navbar": {
+      "heightDesktop": "72px",
+      "heightMobile": "64px",
+      "bg": "rgba(6, 9, 17, 0.84)",
+      "borderBottom": "{semantic.color.border.subtle}"
+    },
+    "hero": {
+      "headlineMaxWidth": "14ch",
+      "subheadMaxWidth": "48ch",
+      "ctaHeight": "48px",
+      "ctaRadius": "{primitive.radius.sm}"
+    },
+    "button": {
+      "radius": "{primitive.radius.sm}",
+      "paddingX": "{primitive.space.5}",
+      "paddingY": "{primitive.space.3}",
+      "primaryBg": "{semantic.color.brand.primaryInteractive}",
+      "primaryText": "{semantic.color.text.onCobalt}",
+      "accentBg": "{semantic.color.brand.highlight}",
+      "accentText": "{semantic.color.text.onBrightAccent}"
+    },
+    "serviceCard": {
+      "paddingDesktop": "{primitive.space.6}",
+      "paddingMobile": "{primitive.space.5}",
+      "radius": "{primitive.radius.md}",
+      "bgLight": "{semantic.color.surface.lightCard}",
+      "borderLight": "{semantic.color.border.subtleLight}"
+    },
+    "deviceSelector": {
+      "gap": "{primitive.space.2}",
+      "pillRadius": "{primitive.radius.sm}",
+      "pillPaddingX": "{primitive.space.4}",
+      "pillPaddingY": "{primitive.space.2}"
+    },
+    "anatomyPanel": {
+      "maxWidth": "440px",
+      "padding": "{primitive.space.6}",
+      "radius": "{primitive.radius.lg}",
+      "bg": "{semantic.color.surface.default}",
+      "border": "{semantic.color.border.subtle}"
+    },
+    "enquiryPanel": {
+      "padding": "{primitive.space.6}",
+      "radius": "{primitive.radius.lg}",
+      "bg": "{semantic.color.surface.default}",
+      "border": "{semantic.color.border.subtle}"
+    },
+    "mobileActionBar": {
+      "height": "64px",
+      "paddingX": "{primitive.space.3}",
+      "bg": "rgba(6, 9, 17, 0.94)",
+      "borderTop": "{semantic.color.border.subtle}"
+    },
+    "footer": {
+      "paddingTop": "{primitive.space.20}",
+      "paddingBottom": "{primitive.space.12}",
+      "bg": "{semantic.color.background.primary}"
+    }
+  }
+}
