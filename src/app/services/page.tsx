@@ -50,8 +50,8 @@ export default function ServicesDirectoryPage() {
             </h1>
             <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-muted sm:text-base">
               Choose a dedicated service guide below for subsystem details, symptom notes, and
-              direct WhatsApp enquiry options—or open the interactive 3D laptop bench on our
-              homepage.
+              direct WhatsApp enquiry options, or explore the interactive Hardware Layer Bench on
+              our homepage.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <ActionLink
@@ -69,7 +69,7 @@ export default function ServicesDirectoryPage() {
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-border-dark bg-slate-deep px-5 py-3 text-sm font-semibold text-ink-light transition-colors hover:border-cyan-bright"
               >
                 <Layers className="h-4 w-4 text-cyan-bright" aria-hidden="true" />
-                <span>Inspect 3D Laptop Hardware</span>
+                <span>Inspect Hardware Layers</span>
               </Link>
             </div>
           </Container>
@@ -77,56 +77,112 @@ export default function ServicesDirectoryPage() {
 
         <section className="bg-alabaster py-14 text-ink-dark sm:py-18">
           <Container>
-            <div className="space-y-6">
-              {BUSINESS.serviceCategories.map((cat, index) => (
-                <article
+            {/* Quick Category Jump Bar */}
+            <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-border-light pb-5">
+              <span className="mr-2 font-mono text-[11px] font-medium text-ink-dark-muted uppercase">
+                Jump to Category:
+              </span>
+              {BUSINESS.serviceCategories.map((cat, idx) => (
+                <a
                   key={cat.id}
-                  className="grid grid-cols-1 gap-6 rounded-2xl border border-border-light bg-surface-white p-6 lg:grid-cols-12 lg:items-center lg:p-7"
+                  href={`#cat-${cat.id}`}
+                  className="inline-flex min-h-[44px] items-center rounded-lg border border-border-light bg-surface-white px-3.5 py-2 text-xs font-semibold text-ink-dark transition-colors hover:border-cobalt hover:text-cobalt"
                 >
-                  <div className="lg:col-span-7">
-                    <span className="font-mono text-xs font-medium text-cobalt uppercase">
-                      0{index + 1} · {cat.brandsNote}
-                    </span>
-                    <h2 className="mt-2 font-display text-2xl font-semibold text-ink-dark">
-                      {cat.title}
-                    </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-dark-muted sm:text-[0.9375rem]">
-                      {cat.summary}
-                    </p>
-                    <ul className="mt-4 grid grid-cols-1 gap-1.5 text-sm text-ink-dark sm:grid-cols-2">
-                      {cat.capabilities.map((cap) => (
-                        <li key={cap} className="flex items-start gap-2">
-                          <CheckCircle2
-                            className="mt-0.5 h-4 w-4 shrink-0 text-cobalt"
-                            aria-hidden="true"
-                          />
-                          <span>{cap}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-5 flex flex-wrap gap-3">
-                      <Link
-                        href={cat.routeHref}
-                        data-testid={`directory-link-${cat.id}`}
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-cobalt px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-cobalt-action"
-                      >
-                        <span>View {cat.shortLabel} Guide</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
-                      <Link
-                        href={`/contact?device=${cat.id}`}
-                        className="inline-flex min-h-[44px] items-center rounded-lg border border-border-light px-4 py-2 text-sm font-medium text-ink-dark hover:border-cobalt"
-                      >
-                        Enquire Now
-                      </Link>
-                    </div>
-                  </div>
-
-                  <div className="lg:col-span-5">
-                    <ServiceDiagram category={cat.id} title={`${cat.title} technical schematic`} />
-                  </div>
-                </article>
+                  0{idx + 1} · {cat.title}
+                </a>
               ))}
+            </div>
+
+            <div className="space-y-6">
+              {BUSINESS.serviceCategories.map((cat, index) => {
+                const isCustomPc = cat.id === "custom-pc";
+                return (
+                  <article
+                    id={`cat-${cat.id}`}
+                    key={cat.id}
+                    className={
+                      isCustomPc
+                        ? "grid grid-cols-1 gap-6 rounded-2xl border border-cobalt/50 bg-obsidian p-6 text-ink-light lg:grid-cols-12 lg:items-center lg:p-7"
+                        : "grid grid-cols-1 gap-6 rounded-2xl border border-border-light bg-surface-white p-6 lg:grid-cols-12 lg:items-center lg:p-7"
+                    }
+                  >
+                    <div className="lg:col-span-7">
+                      <span
+                        className={
+                          isCustomPc
+                            ? "font-mono text-xs font-medium text-gold-precision uppercase"
+                            : "font-mono text-xs font-medium text-cobalt uppercase"
+                        }
+                      >
+                        0{index + 1} · {cat.brandsNote}
+                      </span>
+                      <h2
+                        className={
+                          isCustomPc
+                            ? "mt-2 font-display text-2xl font-semibold text-ink-light"
+                            : "mt-2 font-display text-2xl font-semibold text-ink-dark"
+                        }
+                      >
+                        {cat.title}
+                      </h2>
+                      <p
+                        className={
+                          isCustomPc
+                            ? "mt-2 text-sm leading-relaxed text-ink-muted sm:text-[0.9375rem]"
+                            : "mt-2 text-sm leading-relaxed text-ink-dark-muted sm:text-[0.9375rem]"
+                        }
+                      >
+                        {cat.summary}
+                      </p>
+                      <ul
+                        className={
+                          isCustomPc
+                            ? "mt-4 grid grid-cols-1 gap-1.5 text-sm text-ink-light sm:grid-cols-2"
+                            : "mt-4 grid grid-cols-1 gap-1.5 text-sm text-ink-dark sm:grid-cols-2"
+                        }
+                      >
+                        {cat.capabilities.map((cap) => (
+                          <li key={cap} className="flex items-start gap-2">
+                            <CheckCircle2
+                              className={
+                                isCustomPc
+                                  ? "mt-0.5 h-4 w-4 shrink-0 text-cyan-bright"
+                                  : "mt-0.5 h-4 w-4 shrink-0 text-cobalt"
+                              }
+                              aria-hidden="true"
+                            />
+                            <span>{cap}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="mt-5 flex flex-wrap gap-3">
+                        <Link
+                          href={cat.routeHref}
+                          data-testid={`directory-link-${cat.id}`}
+                          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-cobalt px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-cobalt-action"
+                        >
+                          <span>View {cat.shortLabel} Guide</span>
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                        <Link
+                          href={`/contact?device=${cat.id}`}
+                          className={
+                            isCustomPc
+                              ? "inline-flex min-h-[44px] items-center rounded-lg border border-border-dark bg-slate-deep px-4 py-2 text-sm font-medium text-ink-light hover:border-cyan-bright"
+                              : "inline-flex min-h-[44px] items-center rounded-lg border border-border-light px-4 py-2 text-sm font-medium text-ink-dark hover:border-cobalt"
+                          }
+                        >
+                          Enquire Now
+                        </Link>
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-5">
+                      <ServiceDiagram category={cat.id} title={`${cat.title} technical schematic`} />
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </Container>
         </section>

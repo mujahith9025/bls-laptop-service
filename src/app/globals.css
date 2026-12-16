@@ -99,6 +99,11 @@
   --anatomy-panel-bg: var(--color-surface-default);
   --anatomy-panel-border: var(--color-border-subtle);
   --anatomy-panel-radius: var(--primitive-radius-lg);
+
+  --grid-glow-cobalt: rgba(13, 74, 143, 0.28);
+  --grid-glow-cyan: rgba(34, 184, 240, 0.1);
+  --grid-glow-transparent: rgba(6, 9, 17, 0);
+  --grid-line-cyan: rgba(34, 184, 240, 0.045);
 }
 
 @theme inline {
@@ -173,11 +178,25 @@ p {
 /* Subtle Precision Bench radial engineering grid */
 .precision-grid-bg {
   background-image:
-    radial-gradient(circle at 68% 42%, rgba(13, 74, 143, 0.28) 0%, rgba(6, 9, 17, 0) 58%),
-    radial-gradient(circle at 74% 38%, rgba(34, 184, 240, 0.1) 0%, rgba(6, 9, 17, 0) 42%),
-    linear-gradient(to right, rgba(34, 184, 240, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 184, 240, 0.045) 1px, transparent 1px);
+    radial-gradient(circle at 68% 42%, var(--grid-glow-cobalt) 0%, var(--grid-glow-transparent) 58%),
+    radial-gradient(circle at 74% 38%, var(--grid-glow-cyan) 0%, var(--grid-glow-transparent) 42%),
+    linear-gradient(to right, var(--grid-line-cyan) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-cyan) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+@keyframes traceDraw {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.svg-trace-flow {
+  stroke-dasharray: 6 5;
+  animation: traceDraw 0.85s var(--primitive-ease-standard) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

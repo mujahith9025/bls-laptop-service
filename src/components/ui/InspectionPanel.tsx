@@ -1,23 +1,37 @@
 "use client";
 
-import { MessageCircle, Phone, RotateCcw } from "lucide-react";
+import { ArrowDownRight, MessageCircle, Phone, RotateCcw } from "lucide-react";
 import { ActionLink } from "@/components/ui/Button";
 import { ComponentSelector } from "@/components/ui/ComponentSelector";
+import type { EnquiryPrefillDetail } from "@/components/sections/EnquiryBuilder";
 import { BUSINESS } from "@/data/business";
 import { ANATOMY_MODULES, getAnatomyModule } from "@/data/laptop-components";
 import { buildWhatsAppUrl, getPhoneHref } from "@/lib/contact";
 import type { AnatomyModuleId } from "@/types/business";
 
+const MODULE_SYMPTOM_MAP: Record<AnatomyModuleId, string> = {
+  display: "Cracked or flickering display",
+  keyboard: "Keyboard or battery issue",
+  battery: "Keyboard or battery issue",
+  cooling: "Overheating / loud fan",
+  motherboard: "No power / motherboard fault",
+  storage: "SSD / RAM upgrade",
+  ram: "SSD / RAM upgrade",
+  hinge: "Broken hinge or liquid spill",
+};
+
 interface InspectionPanelProps {
   selectedModule: AnatomyModuleId | null;
   onSelectModule: (id: AnatomyModuleId) => void;
   onExitInspection: () => void;
+  reducedMotion?: boolean;
 }
 
 export function InspectionPanel({
   selectedModule,
   onSelectModule,
   onExitInspection,
+  reducedMotion = false,
 }: InspectionPanelProps) {
   const activeSpec = getAnatomyModule(selectedModule) ?? ANATOMY_MODULES[4];
 
@@ -40,7 +54,7 @@ export function InspectionPanel({
             type="button"
             onClick={onExitInspection}
             data-testid="exit-inspection"
-            className="inline-flex min-h-[32px] items-center gap-1 rounded-md border border-border-dark bg-obsidian px-2.5 py-1 font-mono text-[11px] text-ink-muted hover:border-cyan-bright/50 hover:text-ink-light cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-border-dark bg-obsidian px-3 py-1.5 font-mono text-[11px] text-ink-muted hover:border-cyan-bright/50 hover:text-ink-light cursor-pointer touch-manipulation"
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />
             <span>Exit Inspection</span>
@@ -98,12 +112,31 @@ export function InspectionPanel({
         </div>
 
         <p className="mt-2.5 text-[11px] text-ink-muted">
-          Illustrative internal hardware architecture — exact component layout varies by laptop
+          Illustrative internal hardware architecture: exact component layout varies by laptop
           brand and model.
         </p>
       </div>
 
-      <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
+      <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+        <button
+          type="button"
+          data-testid="anatomy-prefill-enquiry"
+          onClick={() => {
+            const detail: EnquiryPrefillDetail = {
+              categoryId: "laptop",
+              symptom: MODULE_SYMPTOM_MAP[activeSpec.id],
+              note: `Inspecting ${activeSpec.name} (${activeSpec.confirmedService}).`,
+            };
+            window.dispatchEvent(new CustomEvent<EnquiryPrefillDetail>("bls:prefill-enquiry", { detail }));
+            document.getElementById("triage")?.scrollIntoView({
+              behavior: reducedMotion ? "auto" : "smooth",
+            });
+          }}
+          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-cyan-bright/60 bg-obsidian px-4 py-2 text-sm font-semibold text-cyan-bright transition-colors hover:bg-cobalt/30 cursor-pointer touch-manipulation"
+        >
+          <span>Add to Enquiry Brief</span>
+          <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+        </button>
         <ActionLink
           href={whatsappHref}
           target="_blank"

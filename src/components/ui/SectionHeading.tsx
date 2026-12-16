@@ -2,6 +2,7 @@ import { TechnicalLabel } from "@/components/ui/TechnicalLabel";
 import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
+  headingId?: string;
   label?: string;
   title: string;
   description?: string;
@@ -10,6 +11,7 @@ interface SectionHeadingProps {
 }
 
 export function SectionHeading({
+  headingId,
   label,
   title,
   description,
@@ -20,6 +22,7 @@ export function SectionHeading({
     <div className={cn("max-w-2xl", className)}>
       {label && <TechnicalLabel tone={tone}>{label}</TechnicalLabel>}
       <h2
+        id={headingId}
         className={cn(
           "mt-3 font-display text-[1.625rem] font-semibold leading-[1.14] tracking-[-0.02em] sm:text-3xl lg:text-[2.625rem]",
           tone === "dark" ? "text-ink-light" : "text-ink-dark",

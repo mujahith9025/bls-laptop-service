@@ -52,6 +52,7 @@ export function ServicesShowcaseSection() {
       <Container>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
+            headingId="services-heading"
             tone="light"
             label="CONFIRMED SERVICE SCOPE · ALL BRANDS"
             title="Technology deserves precision care."
@@ -89,7 +90,7 @@ export function ServicesShowcaseSection() {
                 {laptop.summary}
               </p>
 
-              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-12 sm:items-center">
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-12 sm:items-start">
                 <ul className="grid grid-cols-1 gap-1.5 text-sm text-ink-dark sm:col-span-7 sm:grid-cols-2">
                   {laptop.capabilities.map((cap) => (
                     <li key={cap} className="flex items-start gap-2">
@@ -123,7 +124,7 @@ export function ServicesShowcaseSection() {
                 href="#anatomy"
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border-light px-4 py-2 text-sm font-medium text-ink-dark transition-colors hover:border-cobalt"
               >
-                <span>Inspect 3D Hardware</span>
+                <span>Inspect Hardware Layers</span>
               </a>
             </div>
           </article>
@@ -290,7 +291,7 @@ export function HardwareBridgeAndTriageSection() {
       id="triage"
       aria-labelledby="triage-heading"
       data-testid="section-triage"
-      className="border-b border-border-dark bg-obsidian py-16 text-ink-light sm:py-20 lg:py-24"
+      className="border-b border-border-dark bg-slate-deep py-16 text-ink-light sm:py-20 lg:py-24"
     >
       <Container>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
@@ -298,17 +299,18 @@ export function HardwareBridgeAndTriageSection() {
           <div className="space-y-8 lg:col-span-5">
             <div>
               <SectionHeading
+                headingId="triage-heading"
                 tone="dark"
                 label="INSIDE YOUR MACHINE & MULTI-DEVICE TRIAGE"
-                title="Explore what’s inside."
-                description="Use our interactive 3D laptop bench above to understand internal assemblies before enquiring—or select any device category here to format a clear summary."
+                title="Share your issue in seconds."
+                description="Inspect hardware layers above or pick any device category here to format a clear, structured WhatsApp summary with zero guesswork."
               />
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href="#anatomy"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-cyan-bright/50 bg-slate-deep px-4 py-2 text-sm font-semibold text-cyan-bright transition-colors hover:bg-cobalt/30"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-cyan-bright/50 bg-obsidian px-4 py-2 text-sm font-semibold text-cyan-bright transition-colors hover:bg-cobalt/30"
                 >
-                  <span>Revisit 3D Component Inspector</span>
+                  <span>Revisit Hardware Layer X-Ray</span>
                 </a>
                 <Link
                   href="/about"
@@ -406,6 +408,7 @@ export function ProcessAndTrustSection() {
     >
       <Container>
         <SectionHeading
+          headingId="process-heading"
           tone="light"
           label="HOW THE ENQUIRY WORKFLOW WORKS"
           title="Direct workshop communication—zero guesswork."
@@ -522,6 +525,7 @@ export function LocationSection() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <SectionHeading
+              headingId="location-heading"
               tone="dark"
               label="WORKSHOP LOCATION · CHENNAI 600117"
               title="Visit BLS Laptop Service in Old Pallavaram."
@@ -608,13 +612,24 @@ export function LocationSection() {
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <ActionLink
+                      href={buildWhatsAppUrl({}, true)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      variant="secondary"
+                      size="md"
+                      data-testid="visit-secondary-whatsapp"
+                    >
+                      <MessageCircle className="h-4 w-4 text-whatsapp" aria-hidden="true" />
+                      <span>WhatsApp</span>
+                    </ActionLink>
+                    <ActionLink
                       href={getPhoneHref(true)}
                       variant="primary"
                       size="md"
                       data-testid="visit-secondary-call"
                     >
                       <Phone className="h-4 w-4" aria-hidden="true" />
-                      <span>{BUSINESS.contacts.secondary.displayNumber}</span>
+                      <span>Call</span>
                     </ActionLink>
                   </div>
                 </div>
@@ -655,6 +670,7 @@ export function FaqSection() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeading
+              headingId="faq-heading"
               tone="light"
               label="FREQUENTLY ASKED QUESTIONS"
               title="Clear answers before you visit or call."

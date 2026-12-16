@@ -168,12 +168,17 @@ export function SiteHeader() {
               Service Categories
             </div>
             <div className="grid grid-cols-2 gap-1.5">
-              {BUSINESS.serviceCategories.map((cat) => (
+              {BUSINESS.serviceCategories.map((cat, idx) => (
                 <Link
                   key={cat.id}
                   href={cat.routeHref}
                   onClick={() => setMenuOpen(false)}
-                  className="flex min-h-[40px] items-center rounded-md border border-border-dark bg-slate-deep/70 px-3 text-xs font-medium text-ink-light hover:border-cyan-bright/50"
+                  className={cn(
+                    "flex min-h-[44px] items-center rounded-md border border-border-dark bg-slate-deep/70 px-3 text-xs font-medium text-ink-light hover:border-cyan-bright/50",
+                    idx === BUSINESS.serviceCategories.length - 1 &&
+                      BUSINESS.serviceCategories.length % 2 === 1 &&
+                      "col-span-2",
+                  )}
                 >
                   {cat.title}
                 </Link>

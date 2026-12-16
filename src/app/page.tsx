@@ -9,7 +9,10 @@ import {
   ProcessAndTrustSection,
   ServicesShowcaseSection,
 } from "@/components/sections/HomepageSections";
-import { LaptopExperience } from "@/components/sections/LaptopExperience";
+import {
+  HardwareAnatomySection,
+  PrecisionHeroSection,
+} from "@/components/sections/LaptopExperience";
 import { BLS_FAQS } from "@/data/faq";
 import { buildRouteMetadata } from "@/lib/seo";
 
@@ -52,25 +55,28 @@ export default function HomePage() {
       <SiteHeader />
 
       <main id="main-content" className="flex-1">
-        {/* Section 2 + 4 Core: Unified 6-Scene Precision Bench 3D Studio */}
-        <LaptopExperience />
+        {/* Band 1: Dark Minimal Studio Hero + Platform CAD Workbench */}
+        <PrecisionHeroSection />
 
-        {/* Section 3: Varied 5-Category Service Introduction */}
+        {/* Band 2: Clean Light Asymmetric 5-Category Service Bento */}
         <ServicesShowcaseSection />
 
-        {/* Section 4 Bridge + Section 5: Hardware Exploration & Live Multi-Device Triage */}
+        {/* Band 3: Interactive Multi-Plane Hardware Layer X-Ray (#anatomy) */}
+        <HardwareAnatomySection />
+
+        {/* Band 4: Multi-Device Triage & Live WhatsApp Enquiry Builder (#triage) */}
         <HardwareBridgeAndTriageSection />
 
-        {/* Section 6 + Section 8: Direct Enquiry Workflow + Verified Maps Snapshot */}
+        {/* Band 5: Direct Enquiry Workflow + Verified Google Maps Snapshot */}
         <ProcessAndTrustSection />
 
-        {/* Section 7: Physical Workshop Address, Phone Channels & Chennai Areas */}
+        {/* Band 6: Old Pallavaram Location & Direct Contact Lines */}
         <LocationSection />
 
-        {/* Section 9: Accessible Frequently Asked Questions */}
+        {/* Band 7: Accessible FAQ Accordion */}
         <FaqSection />
 
-        {/* Section 10: Final Conversion CTA */}
+        {/* Band 8: Final Conversion CTA */}
         <FinalCtaSection />
       </main>
 

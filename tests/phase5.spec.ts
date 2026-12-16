@@ -20,14 +20,11 @@ test.describe("BLS Laptop Service — Phase 5 Website, Routes, SEO & Visual Revi
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "networkidle" });
-    await page.locator("[data-testid='laptop-scene-stage'] canvas").waitFor({
-      state: "visible",
-      timeout: 15_000,
-    });
-    await page.waitForTimeout(1000);
+    await expect(page.getByTestId("hero-workbench")).toBeVisible();
+    await page.waitForTimeout(400);
 
-    // Ensure single 3D canvas instance only
-    await expect(page.locator("canvas")).toHaveCount(1);
+    // Ensure zero heavy WebGL canvas
+    await expect(page.locator("canvas")).toHaveCount(0);
 
     // 1. Homepage Hero
     await page.screenshot({ path: `${SCREENSHOT_DIR}/01-homepage-hero.png` });
@@ -171,11 +168,8 @@ test.describe("BLS Laptop Service — Phase 5 Website, Routes, SEO & Visual Revi
     // 17. Mobile Homepage (390x844)
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/", { waitUntil: "networkidle" });
-    await page.locator("[data-testid='laptop-scene-stage'] canvas").waitFor({
-      state: "visible",
-      timeout: 15_000,
-    });
-    await page.waitForTimeout(800);
+    await expect(page.getByTestId("hero-workbench")).toBeVisible();
+    await page.waitForTimeout(300);
     await expect(page.getByTestId("mobile-action-bar")).toBeVisible();
 
     const mobileOverflow = await page.evaluate(
@@ -205,5 +199,43 @@ test.describe("BLS Laptop Service — Phase 5 Website, Routes, SEO & Visual Revi
         expect(overflow, `Overflow at ${vp.width}x${vp.height} on ${route}`).toBe(false);
       }
     }
+  });
+
+  test("verifies rectified accessibility IDs, 3D-to-enquiry prefill funnel, secondary WhatsApp CTA, and ?module deep-link", async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/?module=cooling#anatomy", { waitUntil: "networkidle" });
+    await expect(page.getByTestId("hardware-layer-bench")).toBeVisible();
+
+    // 1. URL ?module=cooling deep-link selects Cooling module immediately
+    await expect(page.getByTestId("anatomy-tab-cooling")).toHaveAttribute("aria-selected", "true");
+
+    // 2. All 5 section aria-labelledby target IDs resolve to visible headings
+    for (const headingId of [
+      "services-heading",
+      "triage-heading",
+      "process-heading",
+      "location-heading",
+      "faq-heading",
+    ]) {
+      await expect(page.locator(`#${headingId}`)).toHaveCount(1);
+    }
+
+    // 3. Secondary WhatsApp CTA exists in Location section
+    await expect(page.getByTestId("visit-secondary-whatsapp")).toHaveAttribute(
+      "href",
+      /https:\/\/wa\.me\/918428186305/,
+    );
+
+    // 4. Anatomy "Add to Enquiry Brief" pre-populates #triage EnquiryBuilder
+    await page.getByTestId("anatomy-prefill-enquiry").click();
+    await expect(page.getByTestId("triage-tab-laptop")).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByTestId("triage-chip-overheating-loud-fan")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(page.getByTestId("enquiry-prepared-status")).toBeVisible();
   });
 });

@@ -40,7 +40,7 @@ export const SERVICE_DETAILS: readonly ServiceDetailSpec[] = [
       "Primary symptom such as no display, overheating, liquid exposure, or hinge stress",
       "Whether important unbacked data resides on the internal SSD/HDD",
     ],
-    explore3dPrompt: "Inspect all 8 laptop subsystems in interactive 3D",
+    explore3dPrompt: "Explore all 8 laptop subsystems in the Hardware Bench",
   },
   {
     id: "desktop",

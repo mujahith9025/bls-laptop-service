@@ -37,7 +37,6 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  transpilePackages: ["three"],
   async headers() {
     return [
       {

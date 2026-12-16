@@ -98,10 +98,10 @@ export function ServiceCategoryView({ category, detail }: ServiceCategoryViewPro
                   </ActionLink>
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-ink-muted">
+                <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-ink-muted">
                   <Link
                     href={`/contact?device=${category.id}`}
-                    className="inline-flex items-center gap-1.5 font-medium text-cyan-bright hover:underline"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 py-2 font-medium text-cyan-bright hover:underline"
                   >
                     <span>Prepare detailed enquiry brief</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -109,7 +109,7 @@ export function ServiceCategoryView({ category, detail }: ServiceCategoryViewPro
                   {isLaptop && (
                     <Link
                       href="/#anatomy"
-                      className="inline-flex items-center gap-1.5 font-medium text-gold-precision hover:underline"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 py-2 font-medium text-gold-precision hover:underline"
                     >
                       <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{detail.explore3dPrompt}</span>
@@ -207,18 +207,22 @@ export function ServiceCategoryView({ category, detail }: ServiceCategoryViewPro
                         href="/#anatomy"
                         className="text-xs font-semibold text-cobalt hover:underline"
                       >
-                        Open Interactive 3D Bench →
+                        Open Hardware Layer Bench →
                       </Link>
                     </div>
                     <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
                       {BUSINESS.anatomyModules.map((mod) => (
-                        <div
+                        <Link
                           key={mod.id}
-                          className="rounded-lg border border-border-light bg-alabaster px-3 py-2"
+                          href={`/?module=${mod.id}#anatomy`}
+                          data-testid={`laptop-module-link-${mod.id}`}
+                          className="group rounded-lg border border-border-light bg-alabaster px-3 py-2.5 transition-colors hover:border-cobalt"
                         >
                           <div className="font-mono text-[10px] text-cobalt">{mod.code}</div>
-                          <div className="text-xs font-semibold text-ink-dark">{mod.shortLabel}</div>
-                        </div>
+                          <div className="mt-0.5 text-xs font-semibold text-ink-dark group-hover:text-cobalt">
+                            {mod.shortLabel}
+                          </div>
+                        </Link>
                       ))}
                     </div>
                   </div>

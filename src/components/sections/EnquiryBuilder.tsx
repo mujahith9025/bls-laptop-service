@@ -1,12 +1,18 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { MessageCircle, Phone } from "lucide-react";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { BUSINESS } from "@/data/business";
 import { buildWhatsAppUrl, formatWhatsAppSummary, getPhoneHref } from "@/lib/contact";
 import type { DeviceCategoryId } from "@/types/business";
 import { cn } from "@/lib/utils";
+
+export interface EnquiryPrefillDetail {
+  categoryId: DeviceCategoryId;
+  symptom?: string;
+  note?: string;
+}
 
 interface EnquiryBuilderProps {
   initialCategory?: DeviceCategoryId;
@@ -20,6 +26,8 @@ export function EnquiryBuilder({
   headingAs = "h3",
 }: EnquiryBuilderProps) {
   const formId = useId();
+  const alertRef = useRef<HTMLParagraphElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [categoryId, setCategoryId] = useState<DeviceCategoryId>(initialCategory);
   const [selectedSymptom, setSelectedSymptom] = useState<string>("");
   const [brand, setBrand] = useState("");
@@ -28,6 +36,23 @@ export function EnquiryBuilder({
   const [useSecondaryChannel, setUseSecondaryChannel] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
   const [preparedNotice, setPreparedNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onPrefill = (event: Event) => {
+      const detail = (event as CustomEvent<EnquiryPrefillDetail>).detail;
+      if (!detail) return;
+      setCategoryId(detail.categoryId);
+      setSelectedSymptom(detail.symptom ?? "");
+      if (detail.note) {
+        setNotes(detail.note);
+      }
+      setValidationError(null);
+      setPreparedNotice("Subsystem details added to your enquiry brief below.");
+    };
+
+    window.addEventListener("bls:prefill-enquiry", onPrefill);
+    return () => window.removeEventListener("bls:prefill-enquiry", onPrefill);
+  }, []);
 
   const activeCategory =
     BUSINESS.serviceCategories.find((cat) => cat.id === categoryId) ??
@@ -55,22 +80,42 @@ export function EnquiryBuilder({
     setPreparedNotice(null);
   };
 
-  const handleWhatsAppLaunch = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const validateInputs = () => {
     if (!selectedSymptom && !notes.trim()) {
-      e.preventDefault();
       setValidationError(
         "Please pick an issue / requirement chip above or type a short note first.",
       );
-      return;
+      queueMicrotask(() => alertRef.current?.focus());
+      return false;
     }
     setValidationError(null);
+    return true;
+  };
+
+  const handleWhatsAppLaunch = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!validateInputs()) {
+      e.preventDefault();
+      return;
+    }
     setPreparedNotice(
       `WhatsApp summary prepared for ${activeChannel.displayNumber} in your browser.`,
     );
   };
 
+  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!validateInputs()) return;
+    setPreparedNotice(
+      `WhatsApp summary ready for ${activeChannel.displayNumber}. Tap "Send via WhatsApp" or "Copy Summary" below.`,
+    );
+  };
+
+  const previewLines = formattedSummary.split("\n");
+
   return (
-    <div
+    <form
+      noValidate
+      onSubmit={handleFormSubmit}
       className="rounded-2xl border border-border-dark bg-slate-deep p-5 sm:p-6"
       data-testid="enquiry-builder"
     >
@@ -105,16 +150,35 @@ export function EnquiryBuilder({
           role="tablist"
           aria-label="Device category selector"
         >
-          {BUSINESS.serviceCategories.map((cat) => {
+          {BUSINESS.serviceCategories.map((cat, idx) => {
             const active = cat.id === categoryId;
             return (
               <button
                 key={cat.id}
+                ref={(el) => {
+                  tabRefs.current[idx] = el;
+                }}
+                id={`${formId}-tab-${cat.id}`}
                 type="button"
                 role="tab"
+                tabIndex={active ? 0 : -1}
                 aria-selected={active}
+                aria-controls={`${formId}-symptoms-panel`}
                 data-testid={`triage-tab-${cat.id}`}
                 onClick={() => handleCategorySwitch(cat.id)}
+                onKeyDown={(e) => {
+                  const total = BUSINESS.serviceCategories.length;
+                  let nextIdx: number | null = null;
+                  if (e.key === "ArrowRight") nextIdx = (idx + 1) % total;
+                  else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + total) % total;
+                  else if (e.key === "Home") nextIdx = 0;
+                  else if (e.key === "End") nextIdx = total - 1;
+                  if (nextIdx !== null) {
+                    e.preventDefault();
+                    handleCategorySwitch(BUSINESS.serviceCategories[nextIdx].id);
+                    tabRefs.current[nextIdx]?.focus();
+                  }
+                }}
                 className={cn(
                   "min-h-[44px] rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer touch-manipulation",
                   active
@@ -130,7 +194,12 @@ export function EnquiryBuilder({
       </div>
 
       {/* Symptom / Workload Chips */}
-      <div className="mt-5">
+      <div
+        id={`${formId}-symptoms-panel`}
+        role="tabpanel"
+        aria-labelledby={`${formId}-tab-${categoryId}`}
+        className="mt-5"
+      >
         <div className="mb-2 font-mono text-[11px] tracking-wider text-ink-muted uppercase">
           2. Common {activeCategory.shortLabel}{" "}
           {categoryId === "custom-pc" ? "Workload" : "Issue"}
@@ -149,7 +218,7 @@ export function EnquiryBuilder({
                   setValidationError(null);
                 }}
                 className={cn(
-                  "min-h-[40px] rounded-lg border px-3 py-1.5 text-left text-xs font-medium transition-colors cursor-pointer touch-manipulation sm:text-[13px]",
+                  "min-h-[44px] rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors cursor-pointer touch-manipulation sm:text-[13px]",
                   picked
                     ? "border-gold-precision bg-gold-precision/15 text-gold-precision"
                     : "border-border-dark bg-obsidian/70 text-ink-light/90 hover:border-cyan-bright/40",
@@ -173,7 +242,9 @@ export function EnquiryBuilder({
           </label>
           <input
             id={`${formId}-brand`}
+            name="brand"
             type="text"
+            autoComplete="off"
             maxLength={80}
             value={brand}
             onChange={(e) => setBrand(e.target.value)}
@@ -195,7 +266,9 @@ export function EnquiryBuilder({
           </label>
           <input
             id={`${formId}-name`}
+            name="customerName"
             type="text"
+            autoComplete="name"
             maxLength={60}
             value={customerName}
             onChange={(e) => setCustomerName(e.target.value)}
@@ -217,6 +290,7 @@ export function EnquiryBuilder({
         </label>
         <textarea
           id={`${formId}-notes`}
+          name="notes"
           rows={2}
           maxLength={240}
           value={notes}
@@ -224,7 +298,7 @@ export function EnquiryBuilder({
             setNotes(e.target.value);
             if (e.target.value.trim()) setValidationError(null);
           }}
-          placeholder="Describe what happened, or share preferred visit timing..."
+          placeholder="Describe what happened, or share preferred visit timing…"
           className="mt-1.5 w-full rounded-lg border border-border-dark bg-obsidian px-3.5 py-2.5 text-sm text-ink-light placeholder:text-ink-muted/60 focus:border-cyan-bright"
         />
       </div>
@@ -240,7 +314,7 @@ export function EnquiryBuilder({
             aria-pressed={!useSecondaryChannel}
             onClick={() => setUseSecondaryChannel(false)}
             className={cn(
-              "min-h-[38px] rounded-md border px-3 py-1 font-mono text-xs tabular-nums transition-colors cursor-pointer",
+              "min-h-[44px] rounded-md border px-3 py-1.5 font-mono text-xs tabular-nums transition-colors cursor-pointer touch-manipulation",
               !useSecondaryChannel
                 ? "border-cyan-bright bg-cobalt/40 text-ink-light"
                 : "border-border-dark bg-obsidian text-ink-muted hover:text-ink-light",
@@ -253,7 +327,7 @@ export function EnquiryBuilder({
             aria-pressed={useSecondaryChannel}
             onClick={() => setUseSecondaryChannel(true)}
             className={cn(
-              "min-h-[38px] rounded-md border px-3 py-1 font-mono text-xs tabular-nums transition-colors cursor-pointer",
+              "min-h-[44px] rounded-md border px-3 py-1.5 font-mono text-xs tabular-nums transition-colors cursor-pointer touch-manipulation",
               useSecondaryChannel
                 ? "border-cyan-bright bg-cobalt/40 text-ink-light"
                 : "border-border-dark bg-obsidian text-ink-muted hover:text-ink-light",
@@ -269,16 +343,28 @@ export function EnquiryBuilder({
         <div className="font-mono text-[10px] tracking-wider text-cyan-bright uppercase">
           Live Formatted Message Preview
         </div>
-        <pre
+        <div
           data-testid="enquiry-preview-text"
-          className="mt-1.5 font-mono text-xs leading-relaxed whitespace-pre-wrap text-ink-light/90"
+          className="mt-1.5 space-y-0.5 font-mono text-xs leading-relaxed text-ink-light/90"
         >
-          {formattedSummary}
-        </pre>
+          {previewLines.map((line, i) => {
+            const isBoldLine = line.startsWith("*") && line.endsWith("*");
+            if (isBoldLine) {
+              return (
+                <div key={i} className="font-semibold text-ink-light">
+                  {line.slice(1, -1)}
+                </div>
+              );
+            }
+            return <div key={i}>{line}</div>;
+          })}
+        </div>
       </div>
 
       {validationError && (
         <p
+          ref={alertRef}
+          tabIndex={-1}
           role="alert"
           data-testid="enquiry-validation-error"
           className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs text-amber-300"
@@ -299,6 +385,9 @@ export function EnquiryBuilder({
       )}
 
       {/* Actions */}
+      <button type="submit" className="sr-only">
+        Prepare Enquiry Brief
+      </button>
       <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
         <a
           href={whatsappUrl}
@@ -331,8 +420,8 @@ export function EnquiryBuilder({
       </div>
 
       <p className="mt-3 text-[11px] text-ink-muted">
-        Client-side message formatter only — no personal data is stored on a server.
+        Client-side message formatter only: no personal data is stored on a server.
       </p>
-    </div>
+    </form>
   );
 }

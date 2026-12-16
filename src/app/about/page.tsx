@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BlsLogo } from "@/components/brand/BlsLogo";
 import { Container } from "@/components/layout/Container";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
@@ -9,7 +9,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ActionLink } from "@/components/ui/Button";
 import { TechnicalLabel } from "@/components/ui/TechnicalLabel";
 import { BUSINESS } from "@/data/business";
-import { buildWhatsAppUrl, getMapsDirectionsUrl } from "@/lib/contact";
+import { buildWhatsAppUrl, getMapsDirectionsUrl, getPhoneHref } from "@/lib/contact";
 import { buildBreadcrumbJsonLd, buildRouteMetadata } from "@/lib/seo";
 
 export const metadata = buildRouteMetadata({
@@ -88,10 +88,15 @@ export default function AboutPage() {
                   </div>
                   <div className="flex items-start gap-2.5 text-ink-light">
                     <Phone className="mt-0.5 h-4 w-4 shrink-0 text-whatsapp" aria-hidden="true" />
-                    <span className="font-mono tabular-nums">
-                      {BUSINESS.contacts.primary.displayNumber} /{" "}
-                      {BUSINESS.contacts.secondary.displayNumber}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono tabular-nums">
+                      <a href={getPhoneHref(false)} className="hover:text-cyan-bright hover:underline">
+                        {BUSINESS.contacts.primary.displayNumber}
+                      </a>
+                      <span aria-hidden="true" className="text-ink-muted">/</span>
+                      <a href={getPhoneHref(true)} className="hover:text-cyan-bright hover:underline">
+                        {BUSINESS.contacts.secondary.displayNumber}
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -103,7 +108,9 @@ export default function AboutPage() {
           <Container>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               <div className="rounded-2xl border border-border-light bg-surface-white p-6">
-                <ShieldCheck className="h-5 w-5 text-cobalt" aria-hidden="true" />
+                <span className="inline-block rounded-md bg-cobalt/10 px-2.5 py-1 font-mono text-xs font-semibold text-cobalt">
+                  01 · WORKBENCH SCOPE
+                </span>
                 <h2 className="mt-3 font-display text-xl font-semibold text-ink-dark">
                   Multi-Device Scope
                 </h2>
@@ -114,7 +121,9 @@ export default function AboutPage() {
               </div>
 
               <div className="rounded-2xl border border-border-light bg-surface-white p-6">
-                <ShieldCheck className="h-5 w-5 text-cobalt" aria-hidden="true" />
+                <span className="inline-block rounded-md bg-cyan-signal/15 px-2.5 py-1 font-mono text-xs font-semibold text-cobalt">
+                  02 · INSPECTION POLICY
+                </span>
                 <h2 className="mt-3 font-display text-xl font-semibold text-ink-dark">
                   Confirmation Before Work
                 </h2>
@@ -125,7 +134,9 @@ export default function AboutPage() {
               </div>
 
               <div className="rounded-2xl border border-border-light bg-surface-white p-6">
-                <ShieldCheck className="h-5 w-5 text-cobalt" aria-hidden="true" />
+                <span className="inline-block rounded-md bg-gold-precision/20 px-2.5 py-1 font-mono text-xs font-semibold text-gold-deep">
+                  03 · NEIGHBORHOOD ACCESS
+                </span>
                 <h2 className="mt-3 font-display text-xl font-semibold text-ink-dark">
                   Open Local Access
                 </h2>
