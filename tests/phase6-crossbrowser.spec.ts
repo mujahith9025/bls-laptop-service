@@ -84,9 +84,9 @@ test.describe("Phase 6 — Cross-Browser, Security Headers & Multi-Viewport Veri
     await faqTrigger.click();
     await expect(faqTrigger).toHaveAttribute("aria-expanded", "true");
 
-    // Verify Anatomy HTML tabs remain usable regardless of engine WebGL limits
-    await page.getByTestId("anatomy-tab-storage").click();
-    await expect(page.getByRole("heading", { level: 3, name: "SSD & Storage" })).toBeVisible();
+    // Verify Precision Reveal HTML tabs remain usable cleanly
+    await page.getByTestId("reveal-tab-battery-storage").click();
+    await expect(page.getByRole("heading", { level: 3, name: "Battery, RAM & Storage" })).toBeVisible();
 
     expect(pageErrors, `Page errors on ${browserName}`).toEqual([]);
     expect(consoleErrors, `Console errors on ${browserName}`).toEqual([]);

@@ -46,11 +46,13 @@ function computeIstWorkshopStatus(): IstStatus {
 
 interface WorkshopStatusBadgeProps {
   variant?: "pill" | "inline";
+  tone?: "auto" | "dark";
   className?: string;
 }
 
 export function WorkshopStatusBadge({
   variant = "pill",
+  tone = "dark",
   className,
 }: WorkshopStatusBadgeProps) {
   const [status, setStatus] = useState<IstStatus | null>(null);
@@ -67,6 +69,7 @@ export function WorkshopStatusBadge({
 
   const displayText = status?.label ?? "Mon–Sat 10 AM · Sun 10:30 AM – 9 PM IST";
   const isOpen = status?.isOpen ?? true;
+  const isAuto = tone === "auto";
 
   if (variant === "inline") {
     return (
@@ -77,11 +80,31 @@ export function WorkshopStatusBadge({
         <span
           className={cn(
             "h-2 w-2 shrink-0 rounded-full",
-            status === null ? "bg-cyan-bright" : isOpen ? "bg-whatsapp" : "bg-amber-400",
+            status === null
+              ? isAuto
+                ? "bg-brand-link"
+                : "bg-cyan-bright"
+              : isOpen
+                ? isAuto
+                  ? "bg-success-ink"
+                  : "bg-whatsapp"
+                : "bg-warning-ink",
           )}
           aria-hidden="true"
         />
-        <span className={status && isOpen ? "text-whatsapp" : "text-ink-muted"}>{displayText}</span>
+        <span
+          className={
+            status && isOpen
+              ? isAuto
+                ? "text-success-ink font-medium"
+                : "text-whatsapp"
+              : isAuto
+                ? "text-ink-muted-ui"
+                : "text-ink-muted"
+          }
+        >
+          {displayText}
+        </span>
       </span>
     );
   }
@@ -90,17 +113,27 @@ export function WorkshopStatusBadge({
     <span
       data-testid="workshop-status-pill"
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-medium tabular-nums",
-        status && !isOpen
-          ? "border-amber-500/40 bg-amber-500/10 text-amber-300"
-          : "border-whatsapp/40 bg-whatsapp/10 text-whatsapp",
+        "inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs font-medium tabular-nums",
+        isAuto
+          ? status && !isOpen
+            ? "border-warning-ink/30 bg-warning-surface text-warning-ink"
+            : "border-success-ink/30 bg-success-surface text-success-ink"
+          : status && !isOpen
+            ? "border-amber-500/40 bg-amber-500/10 text-amber-300"
+            : "border-whatsapp/40 bg-whatsapp/10 text-whatsapp",
         className,
       )}
     >
       <span
         className={cn(
           "h-2 w-2 shrink-0 rounded-full",
-          status && !isOpen ? "bg-amber-400" : "bg-whatsapp",
+          isAuto
+            ? status && !isOpen
+              ? "bg-warning-ink"
+              : "bg-success-ink"
+            : status && !isOpen
+              ? "bg-amber-400"
+              : "bg-whatsapp",
         )}
         aria-hidden="true"
       />

@@ -1,26 +1,24 @@
+import { Container } from "@/components/layout/Container";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import {
-  FaqSection,
-  FinalCtaSection,
-  HardwareBridgeAndTriageSection,
-  LocationSection,
-  ProcessAndTrustSection,
-  ServicesShowcaseSection,
-} from "@/components/sections/HomepageSections";
-import {
-  HardwareAnatomySection,
-  PrecisionHeroSection,
-} from "@/components/sections/LaptopExperience";
+import { HomeFAQ } from "@/components/home/HomeFAQ";
+import { HomeFinalCTA } from "@/components/home/HomeFinalCTA";
+import { HomeHero } from "@/components/home/HomeHero";
+import { HomeServices } from "@/components/home/HomeServices";
+import { HomeTrustLocation } from "@/components/home/HomeTrustLocation";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { PrecisionRevealPreview } from "@/components/home/PrecisionRevealPreview";
+import { QuickEnquiry } from "@/components/home/QuickEnquiry";
+import { WhyChooseBls } from "@/components/home/WhyChooseBls";
+import { WorkshopGallery } from "@/components/home/WorkshopGallery";
 import { BLS_FAQS } from "@/data/faq";
 import { buildRouteMetadata } from "@/lib/seo";
 
 export const metadata = buildRouteMetadata({
-  title:
-    "BLS Laptop Service — Precision Laptop, Desktop, Mobile & Custom PC Studio | Old Pallavaram",
+  title: "BLS Laptop Service — Your Technology. Our Precision. | Old Pallavaram",
   description:
-    "All-brand laptop & desktop repair, custom PC builds, and mobile & tablet service at Plot No. 78, Pallava Garden, Old Pallavaram, Chennai.",
+    "All-brand laptop & desktop repair, custom PC builds, and mobile & tablet care at Plot No. 78, Pallava Garden, Old Pallavaram, Chennai.",
   path: "/",
   keywords: [
     "Laptop service in Old Pallavaram",
@@ -47,7 +45,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-obsidian text-ink-light">
+    <div className="flex min-h-screen flex-col bg-canvas text-ink">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -55,29 +53,55 @@ export default function HomePage() {
       <SiteHeader />
 
       <main id="main-content" className="flex-1">
-        {/* Band 1: Dark Minimal Studio Hero + Platform CAD Workbench */}
-        <PrecisionHeroSection />
+        {/* Section 01: Hero Experience */}
+        <HomeHero />
 
-        {/* Band 2: Clean Light Asymmetric 5-Category Service Bento */}
-        <ServicesShowcaseSection />
+        {/* Section 02: Five Services */}
+        <HomeServices />
 
-        {/* Band 3: Interactive Multi-Plane Hardware Layer X-Ray (#anatomy) */}
-        <HardwareAnatomySection />
+        {/* Section 03: Why Choose BLS */}
+        <WhyChooseBls />
 
-        {/* Band 4: Multi-Device Triage & Live WhatsApp Enquiry Builder (#triage) */}
-        <HardwareBridgeAndTriageSection />
+        {/* Section 04: How It Works + Quick Enquiry */}
+        <section
+          id="how-it-works"
+          aria-labelledby="process-heading"
+          data-testid="section-triage"
+          className="border-b border-hairline bg-canvas-alt py-14 sm:py-20"
+        >
+          <Container>
+            <div
+              id="triage"
+              className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12"
+            >
+              <div className="lg:col-span-5">
+                <HowItWorks />
+              </div>
+              <div className="lg:col-span-7">
+                <QuickEnquiry />
+              </div>
+            </div>
+          </Container>
+        </section>
 
-        {/* Band 5: Direct Enquiry Workflow + Verified Google Maps Snapshot */}
-        <ProcessAndTrustSection />
+        {/* Section 05: Precision Reveal Preview + Workshop Gallery */}
+        <section
+          id="workshop"
+          aria-labelledby="precision-reveal-heading"
+          className="border-b border-hairline bg-canvas py-14 sm:py-20"
+        >
+          <Container>
+            <PrecisionRevealPreview />
+            <WorkshopGallery />
+          </Container>
+        </section>
 
-        {/* Band 6: Old Pallavaram Location & Direct Contact Lines */}
-        <LocationSection />
+        {/* Section 06: Trust, Location & Quick FAQ */}
+        <HomeTrustLocation />
+        <HomeFAQ />
 
-        {/* Band 7: Accessible FAQ Accordion */}
-        <FaqSection />
-
-        {/* Band 8: Final Conversion CTA */}
-        <FinalCtaSection />
+        {/* Section 07: Final CTA + Shared Site Footer */}
+        <HomeFinalCTA />
       </main>
 
       <SiteFooter />

@@ -1,115 +1,241 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   BLS Laptop Service — Three-Layer Design Token System
-   Source of truth: docs/design-tokens.json & docs/design-system.md
+   BLS Laptop Service — The Modern Precision Studio
+   Three-Layer Design Token Architecture (Phase 2 -> Phase 3 Foundation)
+   Source of truth:
+     docs/reconstruction-phase-2-design-tokens.md
+     docs/reconstruction-phase-2-accessibility-specification.md
    ========================================================================== */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* ── Layer 1: Primitive Tokens ─────────────────────────────────────────── */
-  --primitive-obsidian-950: #060911;
-  --primitive-obsidian-900: #0d1320;
-  --primitive-obsidian-800: #151e30;
-  --primitive-obsidian-700: #1e293b;
+  /* ── Layer 1: Primitive Palette Tokens (Immutable Raw Values) ──────────── */
+  --raw-alabaster-50: #ffffff;
+  --raw-alabaster-100: #f5f3ee;
+  --raw-alabaster-200: #edeae2;
+  --raw-alabaster-300: #dfdbd2;
+  --raw-alabaster-400: #878379;
 
-  --primitive-cobalt-900: #082c57;
-  --primitive-cobalt-800: #0d4a8f;
-  --primitive-cobalt-600: #1d6fd1;
-  --primitive-cobalt-500: #2582ec;
+  --raw-slate-500: #657083;
+  --raw-slate-600: #525d70;
+  --raw-navy-900: #182235;
 
-  --primitive-cyan-600: #0095d9;
-  --primitive-cyan-400: #22b8f0;
-  --primitive-cyan-200: #bae6fd;
+  --raw-obsidian-950: #0b111c;
+  --raw-obsidian-900: #101827;
+  --raw-obsidian-800: #162238;
+  --raw-obsidian-700: #1e2e4a;
+  --raw-obsidian-500: #5f6e87;
+  --raw-obsidian-text-100: #f5f7fa;
+  --raw-obsidian-text-300: #b8c5d8;
+  --raw-obsidian-text-400: #94a3b8;
 
-  --primitive-gold-700: #9a7400;
-  --primitive-gold-400: #f2c924;
-  --primitive-gold-200: #fde68a;
+  --raw-cobalt-600: #2458d3;
+  --raw-cobalt-700: #1b46b0;
+  --raw-cobalt-500: #3572f0;
+  --raw-cobalt-300: #7aa7ff;
 
-  --primitive-alabaster-50: #ffffff;
-  --primitive-alabaster-100: #f4f6fa;
-  --primitive-alabaster-200: #dce3ee;
-  --primitive-alabaster-400: #9aa8c0;
-  --primitive-alabaster-600: #475569;
-  --primitive-alabaster-900: #0b1220;
+  --raw-cyan-400: #35bdeb;
+  --raw-cyan-700: #0a6e94;
 
-  --primitive-emerald-400: #10b981;
-  --primitive-emerald-700: #047857;
-  --primitive-amber-500: #f59e0b;
-  --primitive-amber-700: #b45309;
-  --primitive-red-400: #f87171;
-  --primitive-red-600: #dc2626;
+  --raw-gold-400: #d6ad63;
+  --raw-gold-700: #855e14;
 
-  --primitive-radius-xs: 0.25rem;
-  --primitive-radius-sm: 0.5rem;
-  --primitive-radius-md: 0.75rem;
-  --primitive-radius-lg: 1rem;
-  --primitive-radius-xl: 1.25rem;
-  --primitive-radius-full: 9999px;
+  --raw-whatsapp-500: #0f8a5f;
+  --raw-whatsapp-600: #0d7a54;
+  --raw-whatsapp-700: #0a6142;
+  --raw-emerald-400: #10b981;
+  --raw-emerald-300: #34d399;
 
-  --primitive-duration-instant: 120ms;
-  --primitive-duration-fast: 220ms;
-  --primitive-duration-normal: 420ms;
-  --primitive-duration-slow: 750ms;
-  --primitive-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --raw-amber-50: #fffbeb;
+  --raw-amber-600: #b45309;
+  --raw-amber-400: #fbbf24;
 
-  --primitive-container-max: 1320px;
+  --raw-red-50: #fef2f2;
+  --raw-red-700: #b91c1c;
+  --raw-red-300: #fca5a5;
 
-  /* ── Layer 2: Semantic Tokens ──────────────────────────────────────────── */
-  --color-bg-primary: var(--primitive-obsidian-950);
-  --color-bg-secondary: var(--primitive-obsidian-900);
-  --color-bg-light-primary: var(--primitive-alabaster-100);
-  --color-bg-light-secondary: var(--primitive-alabaster-50);
+  --raw-emerald-50: #ecfdf5;
+  --raw-emerald-700: #0c7450;
 
-  --color-surface-default: var(--primitive-obsidian-900);
-  --color-surface-elevated: var(--primitive-obsidian-800);
-  --color-surface-light-card: var(--primitive-alabaster-50);
+  /* ── Layer 1: Scale, Radii & Motion Primitives ─────────────────────────── */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-card: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 9999px;
 
-  --color-text-primary: var(--primitive-alabaster-100);
-  --color-text-secondary: var(--primitive-alabaster-400);
-  --color-text-light-primary: var(--primitive-alabaster-900);
-  --color-text-light-secondary: var(--primitive-alabaster-600);
-  --color-text-on-bright-accent: var(--primitive-obsidian-950);
-  --color-text-on-cobalt: var(--primitive-alabaster-50);
+  --duration-fast: 160ms;
+  --duration-normal: 240ms;
+  --duration-slow: 480ms;
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --color-brand-primary: var(--primitive-cobalt-800);
-  --color-brand-interactive: var(--primitive-cobalt-600);
-  --color-brand-interactive-hover: var(--primitive-cobalt-500);
-  --color-brand-secondary: var(--primitive-cyan-600);
-  --color-brand-highlight: var(--primitive-cyan-400);
-  --color-brand-accent-dark: var(--primitive-gold-400);
-  --color-brand-accent-light: var(--primitive-gold-700);
+  --layout-container-max: 1280px;
 
-  --color-border-subtle: var(--primitive-obsidian-700);
-  --color-border-subtle-light: var(--primitive-alabaster-200);
-  --color-border-active: var(--primitive-cyan-400);
+  /* ── Layer 2: Semantic Tokens — Light Mode (Mandatory Default) ─────────── */
+  --color-background: var(--raw-alabaster-100);
+  --color-background-alt: var(--raw-alabaster-50);
+  --color-surface: var(--raw-alabaster-50);
+  --color-surface-recessed: var(--raw-alabaster-200);
+  --color-surface-elevated: var(--raw-alabaster-50);
+  --color-surface-nav: rgba(245, 243, 238, 0.9);
+  --color-surface-footer: var(--raw-navy-900);
+  --color-overlay-backdrop: rgba(24, 34, 53, 0.45);
 
-  --color-whatsapp-dark: var(--primitive-emerald-400);
-  --color-whatsapp-light: var(--primitive-emerald-700);
-  --color-warning-dark: var(--primitive-amber-500);
-  --color-error-dark: var(--primitive-red-400);
+  --color-text-primary: var(--raw-navy-900);
+  --color-text-secondary: var(--raw-slate-600);
+  --color-text-muted: var(--raw-slate-600);
+
+  --color-accent-primary: var(--raw-cobalt-600);
+  --color-accent-primary-hover: var(--raw-cobalt-700);
+  --color-accent-link: var(--raw-cobalt-600);
+  --color-accent-secondary: var(--raw-cyan-700);
+  --color-accent-signal: var(--raw-cyan-400);
+  --color-accent-gold: var(--raw-gold-700);
+  --color-accent-gold-decorative: var(--raw-gold-400);
+
+  --color-whatsapp-bg: var(--raw-whatsapp-600);
+  --color-whatsapp-hover: var(--raw-whatsapp-700);
+  --color-whatsapp-fg: var(--raw-alabaster-50);
+
+  --color-border: var(--raw-alabaster-300);
+  --color-border-interactive: var(--raw-alabaster-400);
+  --color-focus-ring: var(--raw-cobalt-600);
+
+  --color-success-bg: var(--raw-emerald-50);
+  --color-success-fg: var(--raw-emerald-700);
+  --color-warning-bg: var(--raw-amber-50);
+  --color-warning-fg: var(--raw-amber-600);
+  --color-error-bg: var(--raw-red-50);
+  --color-error-fg: var(--raw-red-700);
+  --color-disabled-bg: var(--raw-alabaster-200);
+  --color-disabled-fg: var(--raw-slate-600);
+
+  --shadow-card: 0 1px 2px rgba(24, 34, 53, 0.05);
+  --shadow-elevated: 0 10px 28px -8px rgba(24, 34, 53, 0.08);
 
   /* ── Layer 3: Component Tokens ─────────────────────────────────────────── */
   --navbar-height-desktop: 72px;
   --navbar-height-mobile: 64px;
-  --navbar-bg: rgba(6, 9, 17, 0.86);
+  --mobile-bar-height: 64px;
+  --btn-radius: var(--radius-sm);
+  --input-radius: var(--radius-sm);
 
-  --button-radius: var(--primitive-radius-sm);
-  --anatomy-panel-bg: var(--color-surface-default);
-  --anatomy-panel-border: var(--color-border-subtle);
-  --anatomy-panel-radius: var(--primitive-radius-lg);
+  /* Legacy bridge variables preserved cleanly for Phase 4-6 un-rebuilt bands */
+  --color-bg-primary: #060911;
+  --color-bg-secondary: #0d1320;
+  --color-bg-light-primary: #f5f3ee;
+  --color-bg-light-secondary: #ffffff;
+  --color-surface-default: #0d1320;
+  --color-surface-dark-elevated: #151e30;
+  --color-surface-light-card: #ffffff;
+  --color-text-light-legacy: #f4f6fa;
+  --color-text-muted-legacy: #9aa8c0;
+  --color-text-dark-legacy: #182235;
+  --color-text-dark-muted-legacy: #525d70;
+  --color-brand-primary: #0d4a8f;
+  --color-brand-interactive: #2458d3;
+  --color-brand-interactive-hover: #1b46b0;
+  --color-brand-secondary: #0095d9;
+  --color-brand-highlight: #35bdeb;
+  --color-brand-accent-dark: #d6ad63;
+  --color-brand-accent-light: #855e14;
+  --color-border-subtle-dark: #1e293b;
+  --color-border-subtle-light: #dfdbd2;
+  --color-whatsapp-legacy: #10b981;
 
-  --grid-glow-cobalt: rgba(13, 74, 143, 0.28);
-  --grid-glow-cyan: rgba(34, 184, 240, 0.1);
-  --grid-glow-transparent: rgba(6, 9, 17, 0);
-  --grid-line-cyan: rgba(34, 184, 240, 0.045);
+  --grid-glow-cobalt: rgba(36, 88, 211, 0.24);
+  --grid-glow-cyan: rgba(53, 189, 235, 0.1);
+  --grid-glow-transparent: rgba(16, 24, 39, 0);
+  --grid-line-cyan: rgba(53, 189, 235, 0.045);
+}
+
+/* ── Layer 2 Overrides — Independently Designed Dark Mode ─────────────────── */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-background: var(--raw-obsidian-900);
+  --color-background-alt: var(--raw-obsidian-800);
+  --color-surface: var(--raw-obsidian-800);
+  --color-surface-recessed: var(--raw-obsidian-950);
+  --color-surface-elevated: var(--raw-obsidian-700);
+  --color-surface-nav: rgba(16, 24, 39, 0.9);
+  --color-surface-footer: var(--raw-obsidian-950);
+  --color-overlay-backdrop: rgba(5, 8, 15, 0.72);
+
+  --color-text-primary: var(--raw-obsidian-text-100);
+  --color-text-secondary: var(--raw-obsidian-text-300);
+  --color-text-muted: var(--raw-obsidian-text-400);
+
+  --color-accent-primary: var(--raw-cobalt-600);
+  --color-accent-primary-hover: var(--raw-cobalt-500);
+  --color-accent-link: var(--raw-cobalt-300);
+  --color-accent-secondary: var(--raw-cyan-400);
+  --color-accent-signal: var(--raw-cyan-400);
+  --color-accent-gold: var(--raw-gold-400);
+  --color-accent-gold-decorative: var(--raw-gold-400);
+
+  --color-whatsapp-bg: var(--raw-whatsapp-600);
+  --color-whatsapp-hover: var(--raw-whatsapp-500);
+  --color-whatsapp-fg: var(--raw-alabaster-50);
+
+  --color-border: rgba(184, 197, 216, 0.16);
+  --color-border-interactive: var(--raw-obsidian-500);
+  --color-focus-ring: var(--raw-cyan-400);
+
+  --color-success-bg: rgba(16, 185, 129, 0.14);
+  --color-success-fg: var(--raw-emerald-400);
+  --color-warning-bg: rgba(251, 191, 36, 0.14);
+  --color-warning-fg: var(--raw-amber-400);
+  --color-error-bg: rgba(252, 165, 165, 0.14);
+  --color-error-fg: var(--raw-red-300);
+  --color-disabled-bg: var(--raw-obsidian-700);
+  --color-disabled-fg: var(--raw-obsidian-text-400);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-elevated: 0 14px 32px -10px rgba(0, 0, 0, 0.55);
 }
 
 @theme inline {
+  /* Phase 3 New Semantic Studio Tokens */
+  --color-canvas: var(--color-background);
+  --color-canvas-alt: var(--color-background-alt);
+  --color-surface: var(--color-surface);
+  --color-surface-recessed: var(--color-surface-recessed);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-nav: var(--color-surface-nav);
+  --color-surface-footer: var(--color-surface-footer);
+  --color-ink: var(--color-text-primary);
+  --color-ink-secondary: var(--color-text-secondary);
+  --color-ink-muted-ui: var(--color-text-muted);
+  --color-brand: var(--color-accent-primary);
+  --color-brand-hover: var(--color-accent-primary-hover);
+  --color-brand-link: var(--color-accent-link);
+  --color-signal: var(--color-accent-signal);
+  --color-signal-text: var(--color-accent-secondary);
+  --color-gold: var(--color-accent-gold-decorative);
+  --color-gold-text: var(--color-accent-gold);
+  --color-whatsapp-fill: var(--color-whatsapp-bg);
+  --color-whatsapp-hover: var(--color-whatsapp-hover);
+  --color-whatsapp-ink: var(--color-whatsapp-fg);
+  --color-hairline: var(--color-border);
+  --color-field-border: var(--color-border-interactive);
+  --color-ring: var(--color-focus-ring);
+  --color-success-surface: var(--color-success-bg);
+  --color-success-ink: var(--color-success-fg);
+  --color-warning-surface: var(--color-warning-bg);
+  --color-warning-ink: var(--color-warning-fg);
+  --color-error-surface: var(--color-error-bg);
+  --color-error-ink: var(--color-error-fg);
+  --color-disabled-surface: var(--color-disabled-bg);
+  --color-disabled-ink: var(--color-disabled-fg);
+
+  /* Legacy aliases retained for un-rebuilt pages until Phase 4-5 */
   --color-obsidian: var(--color-bg-primary);
   --color-slate-deep: var(--color-bg-secondary);
-  --color-charcoal-elevated: var(--color-surface-elevated);
+  --color-charcoal-elevated: var(--color-surface-dark-elevated);
   --color-alabaster: var(--color-bg-light-primary);
   --color-surface-white: var(--color-surface-light-card);
   --color-cobalt: var(--color-brand-primary);
@@ -119,13 +245,13 @@
   --color-cyan-bright: var(--color-brand-highlight);
   --color-gold-precision: var(--color-brand-accent-dark);
   --color-gold-deep: var(--color-brand-accent-light);
-  --color-ink-light: var(--color-text-primary);
-  --color-ink-muted: var(--color-text-secondary);
-  --color-ink-dark: var(--color-text-light-primary);
-  --color-ink-dark-muted: var(--color-text-light-secondary);
-  --color-border-dark: var(--color-border-subtle);
+  --color-ink-light: var(--color-text-light-legacy);
+  --color-ink-muted: var(--color-text-muted-legacy);
+  --color-ink-dark: var(--color-text-dark-legacy);
+  --color-ink-dark-muted: var(--color-text-dark-muted-legacy);
+  --color-border-dark: var(--color-border-subtle-dark);
   --color-border-light: var(--color-border-subtle-light);
-  --color-whatsapp: var(--color-whatsapp-dark);
+  --color-whatsapp: var(--color-whatsapp-legacy);
 
   --font-display: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
@@ -135,12 +261,21 @@
 /* ── Global Baseline ──────────────────────────────────────────────────────── */
 html,
 body {
-  background-color: var(--color-bg-primary);
+  background-color: var(--color-background);
   color: var(--color-text-primary);
   font-family: var(--font-sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scoped smooth theme transitions only after client readiness to avoid load flicker */
+html[data-theme-ready="true"] body,
+html[data-theme-ready="true"] header,
+html[data-theme-ready="true"] footer {
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--duration-normal);
+  transition-timing-function: var(--ease-studio);
 }
 
 @media (pointer: fine) {
@@ -165,9 +300,9 @@ p {
   scroll-margin-top: 88px;
 }
 
-/* Visible cyan keyboard focus ring */
+/* Accessible 3px keyboard focus indicator mapped cleanly per active theme */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-brand-highlight);
+  outline: 3px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
 
@@ -196,7 +331,7 @@ p {
 
 .svg-trace-flow {
   stroke-dasharray: 6 5;
-  animation: traceDraw 0.85s var(--primitive-ease-standard) forwards;
+  animation: traceDraw 0.85s var(--ease-studio) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

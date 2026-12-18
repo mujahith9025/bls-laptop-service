@@ -1,20 +1,22 @@
 import { Suspense } from "react";
 import { Clock, MapPin, MessageCircle, Phone, Star } from "lucide-react";
+import { ContactEnquiryForm } from "@/components/inner/ContactEnquiryForm";
+import { InnerFinalCTA } from "@/components/inner/InnerFinalCTA";
+import { ServiceFaqSection } from "@/components/inner/ServiceFaqSection";
+import { ServicePageHeader } from "@/components/inner/ServicePageHeader";
 import { Container } from "@/components/layout/Container";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ContactEnquirySlot } from "@/components/sections/ContactEnquirySlot";
-import { EnquiryBuilder } from "@/components/sections/EnquiryBuilder";
-import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ActionLink } from "@/components/ui/Button";
 import { CopyButton } from "@/components/ui/CopyButton";
-import { TechnicalLabel } from "@/components/ui/TechnicalLabel";
 import { WorkshopMapEmbed } from "@/components/ui/WorkshopMapEmbed";
 import { WorkshopStatusBadge } from "@/components/ui/WorkshopStatusBadge";
 import { BUSINESS } from "@/data/business";
 import { buildWhatsAppUrl, getMapsDirectionsUrl, getPhoneHref } from "@/lib/contact";
 import { buildBreadcrumbJsonLd, buildRouteMetadata } from "@/lib/seo";
+import type { FaqItem } from "@/types/business";
 
 export const metadata = buildRouteMetadata({
   title: "Contact & Visit Workshop in Old Pallavaram | BLS Laptop Service",
@@ -23,6 +25,27 @@ export const metadata = buildRouteMetadata({
   path: "/contact",
 });
 
+const CONTACT_FAQS: readonly FaqItem[] = [
+  {
+    id: "contact-numbers",
+    question: "Are both phone numbers active for voice calls and WhatsApp?",
+    answer:
+      "Yes. Primary (+91 97898 60286) and Secondary (+91 84281 86305) are both active for voice calls and WhatsApp messages.",
+  },
+  {
+    id: "contact-hours",
+    question: "When is the Pallava Garden workshop open?",
+    answer:
+      "Monday to Saturday 10:00 AM – 9:00 PM, and Sunday 10:30 AM – 9:00 PM (Indian Standard Time).",
+  },
+  {
+    id: "contact-enquiry",
+    question: "Does the enquiry form book a fixed appointment slot?",
+    answer:
+      "No—this client-side helper prepares a neat structured summary and opens your WhatsApp chat directly with our workshop, where we confirm timing and next steps.",
+  },
+];
+
 export default function ContactPage() {
   const breadcrumbs = [
     { label: "Home", href: "/" },
@@ -30,44 +53,44 @@ export default function ContactPage() {
   ] as const;
 
   return (
-    <div className="flex min-h-screen flex-col bg-obsidian text-ink-light">
+    <div className="flex min-h-screen flex-col bg-canvas text-ink">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBreadcrumbJsonLd(breadcrumbs)) }}
       />
       <SiteHeader />
 
-      <main id="main-content" className="flex-1">
-        <section className="border-b border-border-dark bg-obsidian precision-grid-bg py-12 sm:py-16">
-          <Container>
-            <Breadcrumb items={breadcrumbs} tone="dark" />
-            <TechnicalLabel tone="dark">DIRECT CONTACT · OLD PALLAVARAM</TechnicalLabel>
-            <h1 className="mt-3 max-w-2xl font-display text-3xl font-bold text-ink-light sm:text-5xl">
-              Call, WhatsApp, or visit {BUSINESS.identity.name}.
-            </h1>
-            <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-ink-muted sm:text-base">
-              Reach our Old Pallavaram workshop directly by phone, start a structured WhatsApp
-              enquiry below, or open turn-by-turn directions in Google Maps.
-            </p>
-          </Container>
-        </section>
+      <main id="main-content" className="flex-1 pb-20 lg:pb-0">
+        <ServicePageHeader
+          breadcrumbs={breadcrumbs}
+          eyebrow="DIRECT CONTACT · OLD PALLAVARAM"
+          title="Let's talk about your device."
+          description="Call or WhatsApp either workshop line directly, prepare a structured enquiry summary below, or open Google Maps directions to Plot No. 78 in Pallava Garden."
+          whatsappCategory="General Enquiry"
+          whatsappIssue="Direct contact enquiry"
+          primaryCtaLabel="Message Primary WhatsApp"
+          secondaryAction={{ href: getPhoneHref(false), label: "Call +91 97898 60286" }}
+        />
 
-        <section className="py-12 sm:py-16">
+        <section className="bg-surface py-12 sm:py-16">
           <Container>
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-              {/* Left: Verified Address, Phones, Hours, Maps */}
+              {/* Left Column: Dual Phone/WhatsApp Cards + Address + Interactive Map */}
               <div className="space-y-5 lg:col-span-5">
-                <div className="rounded-2xl border border-border-dark bg-slate-deep p-6">
-                  <div className="font-mono text-xs text-cyan-bright uppercase">
-                    Direct Voice &amp; WhatsApp Lines
+                <div className="rounded-2xl border border-hairline bg-canvas p-6">
+                  <div className="font-mono text-xs text-brand-link uppercase">
+                    Voice &amp; WhatsApp Lines
                   </div>
+                  <p className="mt-1 text-xs text-ink-secondary">
+                    Both numbers support direct voice calls and WhatsApp messages.
+                  </p>
 
-                  <div className="mt-4 space-y-4">
-                    <div className="rounded-xl border border-border-dark bg-obsidian p-4">
-                      <div className="font-mono text-[11px] text-whatsapp uppercase">
-                        Primary Voice &amp; WhatsApp Business
+                  <div className="mt-4 space-y-3.5">
+                    <div className="rounded-xl border border-hairline bg-surface p-4 shadow-[var(--shadow-card)]">
+                      <div className="font-mono text-[11px] font-semibold text-success-ink uppercase">
+                        Primary · Voice &amp; WhatsApp Business
                       </div>
-                      <div className="mt-1 font-mono text-lg font-semibold text-ink-light tabular-nums">
+                      <div className="mt-1 font-mono text-lg font-semibold text-ink tabular-nums">
                         {BUSINESS.contacts.primary.displayNumber}
                       </div>
                       <div className="mt-3 flex flex-wrap gap-2">
@@ -88,11 +111,11 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="rounded-xl border border-border-dark bg-obsidian p-4">
-                      <div className="font-mono text-[11px] text-cyan-bright uppercase">
-                        Secondary Voice &amp; WhatsApp
+                    <div className="rounded-xl border border-hairline bg-surface p-4 shadow-[var(--shadow-card)]">
+                      <div className="font-mono text-[11px] font-semibold text-brand-link uppercase">
+                        Secondary · Voice &amp; WhatsApp
                       </div>
-                      <div className="mt-1 font-mono text-lg font-semibold text-ink-light tabular-nums">
+                      <div className="mt-1 font-mono text-lg font-semibold text-ink tabular-nums">
                         {BUSINESS.contacts.secondary.displayNumber}
                       </div>
                       <div className="mt-3 flex flex-wrap gap-2">
@@ -103,7 +126,7 @@ export default function ContactPage() {
                           variant="secondary"
                           size="md"
                         >
-                          <MessageCircle className="h-4 w-4 text-whatsapp" aria-hidden="true" />
+                          <MessageCircle className="h-4 w-4 text-whatsapp-fill" aria-hidden="true" />
                           <span>WhatsApp</span>
                         </ActionLink>
                         <ActionLink href={getPhoneHref(true)} variant="primary" size="md">
@@ -115,28 +138,30 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-border-dark bg-slate-deep p-6">
+                {/* Workshop Address, Operating Hours & Rating Attribution */}
+                <div className="rounded-2xl border border-hairline bg-canvas p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="font-mono text-xs text-gold-precision uppercase">
+                    <div className="font-mono text-xs text-brand-link uppercase">
                       Workshop Location &amp; Hours
                     </div>
-                    <WorkshopStatusBadge variant="pill" />
+                    <WorkshopStatusBadge variant="pill" tone="auto" />
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-light">
+
+                  <p className="mt-3 text-sm leading-relaxed text-ink">
                     {BUSINESS.location.fullAddress}
                   </p>
-                  <p className="mt-1 font-mono text-xs text-cyan-bright">
+                  <p className="mt-1 font-mono text-xs text-ink-muted-ui">
                     Plus Code: {BUSINESS.location.plusCode}
                   </p>
 
-                  <div className="mt-4 space-y-1 border-t border-border-dark pt-4 text-sm text-ink-muted tabular-nums">
-                    <div className="mb-1 inline-flex items-center gap-1.5 font-mono text-xs text-ink-light">
-                      <Clock className="h-3.5 w-3.5 text-cyan-bright" aria-hidden="true" />
+                  <div className="mt-4 space-y-1 border-t border-hairline pt-4 text-sm text-ink-secondary tabular-nums">
+                    <div className="mb-1 inline-flex items-center gap-1.5 font-mono text-xs text-ink">
+                      <Clock className="h-3.5 w-3.5 text-brand-link" aria-hidden="true" />
                       <span>Operating Hours</span>
                     </div>
                     {BUSINESS.operatingHours.map((h) => (
                       <div key={h.days}>
-                        {h.days}: <span className="text-ink-light">{h.hours}</span>
+                        {h.days}: <span className="font-medium text-ink">{h.hours}</span>
                       </div>
                     ))}
                   </div>
@@ -156,32 +181,48 @@ export default function ContactPage() {
                       text={BUSINESS.location.fullAddress}
                       label="Copy Address"
                       copiedLabel="Address Copied"
-                      tone="dark"
+                      tone="auto"
                       testId="contact-copy-address"
                     />
                   </div>
 
-                  <div className="mt-4 flex items-center gap-2 border-t border-border-dark pt-3 text-xs text-ink-muted">
-                    <Star className="h-3.5 w-3.5 fill-current text-gold-precision" aria-hidden="true" />
+                  <div className="mt-4 flex items-center gap-2 border-t border-hairline pt-3 text-xs text-ink-secondary">
+                    <Star
+                      className="h-3.5 w-3.5 fill-current text-gold"
+                      aria-hidden="true"
+                    />
                     <span>
                       {BUSINESS.reviewSnapshot.rating}★ ({BUSINESS.reviewSnapshot.reviewCount}{" "}
-                      reviews · {BUSINESS.reviewSnapshot.sourceLabel}, {BUSINESS.reviewSnapshot.snapshotDate})
+                      reviews · {BUSINESS.reviewSnapshot.sourceLabel},{" "}
+                      {BUSINESS.reviewSnapshot.snapshotDate})
                     </span>
                   </div>
                 </div>
 
-                <WorkshopMapEmbed />
+                <WorkshopMapEmbed tone="auto" />
               </div>
 
-              {/* Right: Client-Side Enquiry Builder */}
+              {/* Right Column: Accessible Client-Side WhatsApp Enquiry Builder */}
               <div className="lg:col-span-7">
-                <Suspense fallback={<EnquiryBuilder initialCategory="laptop" headingAs="h2" />}>
+                <Suspense fallback={<ContactEnquiryForm initialCategory="laptop" />}>
                   <ContactEnquirySlot />
                 </Suspense>
               </div>
             </div>
           </Container>
         </section>
+
+        <ServiceFaqSection
+          headingId="contact-faq-heading"
+          title="Before you message or visit."
+          items={CONTACT_FAQS}
+        />
+
+        <InnerFinalCTA
+          title="Prefer speaking directly?"
+          description="Call +91 97898 60286 or walk in at Plot No. 78, 3rd Main Road, Pallava Garden."
+          whatsappCategory="General Enquiry"
+        />
       </main>
 
       <SiteFooter />

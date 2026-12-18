@@ -51,7 +51,7 @@ export default function OpenGraphImage() {
               BLS
             </span>
             <span style={{ fontSize: "16px", color: "#F2C924", fontWeight: 600 }}>
-              THE PRECISION BENCH
+              THE MODERN PRECISION STUDIO
             </span>
           </div>
 

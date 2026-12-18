@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("BLS Laptop Service — Hardware Bench Functional Verification", () => {
-  test("verifies hero platform switcher, multi-plane hardware layer stack, all 8 modules, and contact actions", async ({
+test.describe("BLS Laptop Service — Homepage Smoke & Hardware Preview Verification", () => {
+  test("verifies hero, 5 service routes, Precision Reveal 5 zones, and contact actions", async ({
     page,
   }) => {
     test.setTimeout(90_000);
@@ -11,13 +11,13 @@ test.describe("BLS Laptop Service — Hardware Bench Functional Verification", (
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "networkidle" });
 
-    // 1. Minimal Hero loads fast with zero heavy WebGL canvas
+    // 1. Editorial Hero loads fast with zero heavy WebGL canvas
     await expect(page.getByRole("banner")).toBeVisible();
     await expect(
-      page.getByRole("heading", { level: 1, name: /Fast, honest care for your laptop/i }),
+      page.getByRole("heading", { level: 1, name: /Your technology\. Our precision\./i }),
     ).toBeVisible();
     await expect(page.locator("canvas")).toHaveCount(0);
-    await expect(page.getByTestId("hero-workbench")).toBeVisible();
+    await expect(page.getByTestId("home-hero")).toBeVisible();
     await expect(page.getByTestId("hero-whatsapp-cta")).toHaveAttribute(
       "href",
       /https:\/\/wa\.me\/919789860286/,
@@ -31,49 +31,42 @@ test.describe("BLS Laptop Service — Hardware Bench Functional Verification", (
       /google\.com\/maps/,
     );
 
-    // 2. Hero interactive platform workbench switches across all 5 categories cleanly
-    for (const mode of ["desktop", "custom-pc", "mobile", "tablet", "laptop"] as const) {
-      const tab = page.getByTestId(`hero-mode-${mode}`);
-      await tab.click();
-      await expect(tab).toHaveAttribute("aria-selected", "true");
-    }
-
-    // 3. Hardware Layer Bench supports reversible compact / exploded toggle
-    const spreadBtn = page.getByTestId("layer-spread-toggle");
-    await spreadBtn.scrollIntoViewIfNeeded();
+    // 2. Precision Reveal Preview supports reversible closed / inside toggle
+    const modeToggle = page.getByTestId("reveal-mode-toggle");
+    await modeToggle.scrollIntoViewIfNeeded();
     for (let i = 0; i < 2; i++) {
-      await spreadBtn.click();
-      await expect(spreadBtn).toHaveAttribute("aria-pressed", "false");
-      await spreadBtn.click();
-      await expect(spreadBtn).toHaveAttribute("aria-pressed", "true");
+      await modeToggle.click();
+      await expect(modeToggle).toHaveAttribute("aria-pressed", "false");
+      await modeToggle.click();
+      await expect(modeToggle).toHaveAttribute("aria-pressed", "true");
     }
 
-    // 4. All 8 modules selectable via tabs & schematic hotspots
-    const modules = [
-      { id: "display", heading: "Display Panel" },
-      { id: "keyboard", heading: "Keyboard & Input Deck" },
-      { id: "battery", heading: "Battery Pack" },
-      { id: "cooling", heading: "Thermal Fan & Copper Heatpipe" },
+    // 3. All 5 Precision Reveal zones selectable via hotspot list
+    const zones = [
+      { id: "screen-hinges", heading: "Screen & Hinges" },
+      { id: "keyboard", heading: "Keyboard & Trackpad" },
+      { id: "cooling", heading: "Cooling Fan & Vents" },
       { id: "motherboard", heading: "Motherboard" },
-      { id: "storage", heading: "SSD & Storage" },
-      { id: "ram", heading: "Memory (RAM)" },
-      { id: "hinge", heading: "Hinge Assembly" },
+      { id: "battery-storage", heading: "Battery, RAM & Storage" },
     ] as const;
 
-    for (const mod of modules) {
-      const hotspot = page.getByTestId(`layer-hotspot-${mod.id}`);
+    for (const z of zones) {
+      const hotspot = page.getByTestId(`reveal-hotspot-${z.id}`);
       await hotspot.scrollIntoViewIfNeeded();
       await hotspot.click();
-      await expect(page.getByTestId(`anatomy-tab-${mod.id}`)).toHaveAttribute(
+      await expect(page.getByTestId(`reveal-tab-${z.id}`)).toHaveAttribute(
         "aria-selected",
         "true",
       );
-      await expect(page.getByRole("heading", { level: 3, name: mod.heading })).toBeVisible();
+      await expect(page.getByRole("heading", { level: 3, name: z.heading })).toBeVisible();
     }
 
-    // Reset overview cleanly clears selection
-    await page.getByTestId("bench-reset-overview").click();
-    await expect(page.getByTestId("anatomy-tab-hinge")).toHaveAttribute("aria-selected", "false");
+    // Reset returns to motherboard overview cleanly
+    await page.getByTestId("reveal-reset-btn").click();
+    await expect(page.getByTestId("reveal-tab-motherboard")).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
 
     // Responsive check on tablet
     await page.setViewportSize({ width: 768, height: 1024 });
@@ -94,11 +87,11 @@ test.describe("BLS Laptop Service — Hardware Bench Functional Verification", (
     await reducedPage.setViewportSize({ width: 1280, height: 800 });
     await reducedPage.goto("/");
 
-    const displayTab = reducedPage.getByTestId("anatomy-tab-display");
-    await displayTab.scrollIntoViewIfNeeded();
-    await displayTab.focus();
+    const screenTab = reducedPage.getByTestId("reveal-tab-screen-hinges");
+    await screenTab.scrollIntoViewIfNeeded();
+    await screenTab.focus();
     await reducedPage.keyboard.press("ArrowRight");
-    await expect(reducedPage.getByTestId("anatomy-tab-keyboard")).toHaveAttribute(
+    await expect(reducedPage.getByTestId("reveal-tab-keyboard")).toHaveAttribute(
       "aria-selected",
       "true",
     );

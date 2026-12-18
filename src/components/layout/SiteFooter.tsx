@@ -9,16 +9,16 @@ export function SiteFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border-dark bg-obsidian pt-12 pb-24 text-ink-muted md:py-14">
+    <footer className="border-t border-white/15 bg-surface-footer pt-12 pb-24 text-[#B8C5D8] md:py-14">
       <Container>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           {/* Brand Column */}
           <div className="space-y-4 md:col-span-4">
             <BlsLogo variant="stacked" tone="dark" />
-            <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
+            <p className="max-w-sm text-sm leading-relaxed text-[#B8C5D8]">
               {BUSINESS.identity.tagline}
             </p>
-            <p className="font-mono text-[11px] text-ink-muted">
+            <p className="text-xs leading-relaxed text-[#94A3B8]">
               Serving: {BUSINESS.location.surroundingAreas.join(" · ")}
             </p>
           </div>
@@ -26,32 +26,44 @@ export function SiteFooter() {
           {/* Navigation + Services */}
           <div className="grid grid-cols-2 gap-6 md:col-span-4">
             <div>
-              <div className="font-mono text-xs tracking-wider text-cyan-bright uppercase">
+              <div className="text-xs font-semibold tracking-wider text-[#35BDEB] uppercase">
                 Navigation
               </div>
-              <ul className="mt-3 space-y-2 text-sm">
+              <ul className="mt-3 space-y-1 text-sm">
                 <li>
-                  <Link href="/" className="hover:text-ink-light">
+                  <Link href="/" className="inline-flex min-h-[36px] items-center hover:text-white">
                     Home
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="hover:text-ink-light">
+                  <Link
+                    href="/services"
+                    className="inline-flex min-h-[36px] items-center hover:text-white"
+                  >
                     All Services
                   </Link>
                 </li>
                 <li>
-                  <Link href="/about" className="hover:text-ink-light">
+                  <Link
+                    href="/about"
+                    className="inline-flex min-h-[36px] items-center hover:text-white"
+                  >
                     About BLS
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#how-it-works" className="hover:text-ink-light">
+                  <Link
+                    href="/#how-it-works"
+                    className="inline-flex min-h-[36px] items-center hover:text-white"
+                  >
                     How It Works
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="hover:text-ink-light">
+                  <Link
+                    href="/contact"
+                    className="inline-flex min-h-[36px] items-center hover:text-white"
+                  >
                     Contact &amp; Visit
                   </Link>
                 </li>
@@ -59,13 +71,16 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <div className="font-mono text-xs tracking-wider text-cyan-bright uppercase">
+              <div className="text-xs font-semibold tracking-wider text-[#35BDEB] uppercase">
                 Services
               </div>
-              <ul className="mt-3 space-y-2 text-sm">
+              <ul className="mt-3 space-y-1 text-sm">
                 {BUSINESS.serviceCategories.map((cat) => (
                   <li key={cat.id}>
-                    <Link href={cat.routeHref} className="hover:text-ink-light">
+                    <Link
+                      href={cat.routeHref}
+                      className="inline-flex min-h-[36px] items-center hover:text-white"
+                    >
                       {cat.title}
                     </Link>
                   </li>
@@ -76,11 +91,11 @@ export function SiteFooter() {
 
           {/* Direct Contact + Workshop Address */}
           <div className="space-y-3 md:col-span-4">
-            <div className="font-mono text-xs tracking-wider text-cyan-bright uppercase">
+            <div className="text-xs font-semibold tracking-wider text-[#35BDEB] uppercase">
               Workshop &amp; Contact
             </div>
 
-            <p className="text-sm leading-relaxed text-ink-muted">
+            <p className="text-sm leading-relaxed text-[#B8C5D8]">
               {BUSINESS.location.fullAddress}
             </p>
 
@@ -88,16 +103,16 @@ export function SiteFooter() {
               <div>
                 <a
                   href={getPhoneHref(false)}
-                  className="inline-flex items-center gap-2 font-mono text-ink-light tabular-nums hover:text-cyan-bright"
+                  className="inline-flex min-h-[36px] items-center gap-2 font-mono text-[#F5F7FA] tabular-nums hover:text-[#35BDEB]"
                 >
-                  <Phone className="h-3.5 w-3.5 text-cyan-bright" aria-hidden="true" />
+                  <Phone className="h-3.5 w-3.5 text-[#35BDEB]" aria-hidden="true" />
                   <span>{BUSINESS.contacts.primary.displayNumber} (Primary)</span>
                 </a>
               </div>
               <div>
                 <a
                   href={getPhoneHref(true)}
-                  className="inline-flex items-center gap-2 font-mono text-ink-muted tabular-nums hover:text-ink-light"
+                  className="inline-flex min-h-[36px] items-center gap-2 font-mono text-[#B8C5D8] tabular-nums hover:text-white"
                 >
                   <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{BUSINESS.contacts.secondary.displayNumber} (Secondary)</span>
@@ -110,7 +125,7 @@ export function SiteFooter() {
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-medium text-whatsapp hover:underline"
+                className="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-[#10B981] hover:underline"
               >
                 <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>WhatsApp Primary</span>
@@ -119,7 +134,7 @@ export function SiteFooter() {
                 href={buildWhatsAppUrl({}, true)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-ink-muted hover:text-whatsapp"
+                className="inline-flex min-h-[40px] items-center gap-1.5 text-[#B8C5D8] hover:text-[#10B981]"
               >
                 <span>WhatsApp Secondary</span>
               </a>
@@ -127,20 +142,20 @@ export function SiteFooter() {
                 href={getMapsDirectionsUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-medium text-cyan-bright hover:underline"
+                className="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-[#35BDEB] hover:underline"
               >
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Google Maps</span>
               </a>
             </div>
 
-            <div className="font-mono text-xs text-gold-precision">
+            <div className="font-mono text-xs text-[#D6AD63]">
               Plus Code: {BUSINESS.location.plusCode}
             </div>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-border-dark pt-6 text-xs text-ink-muted sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-white/15 pt-6 text-xs text-[#B8C5D8] sm:flex-row sm:items-center">
           <span>
             &copy; {currentYear} {BUSINESS.identity.name}. All rights reserved.
           </span>

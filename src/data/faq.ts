@@ -6,30 +6,30 @@ const HOURS_INLINE = BUSINESS.operatingHours.map((h) => `${h.days} (${h.hours})`
 export const BLS_FAQS: readonly FaqItem[] = [
   {
     id: "services-offered",
-    question: "What devices do you repair?",
+    question: "What devices and brands do you repair?",
     answer:
-      "We repair all brands of laptops, desktops, mobile phones, and tablets—from screens, batteries, and keyboards to chip-level motherboard work, SSD/RAM upgrades, and data recovery.",
+      "We repair all brands of laptops, desktops, mobile phones, and tablets, and assemble custom desktop PCs tailored to your exact work, gaming, or office needs.",
   },
   {
     id: "workshop-location",
-    question: "Where is your workshop and what are the hours?",
+    question: "Where are you located and when are you open?",
     answer: `Visit us at ${BUSINESS.location.fullAddress}. We are open 7 days a week: ${HOURS_INLINE}.`,
   },
   {
     id: "how-to-contact",
     question: "How can I contact BLS Laptop Service?",
-    answer: `Call or message us on WhatsApp at ${BUSINESS.contacts.primary.displayNumber} (or our secondary number ${BUSINESS.contacts.secondary.displayNumber}).`,
+    answer: `Call or message us on WhatsApp at ${BUSINESS.contacts.primary.displayNumber} (primary) or ${BUSINESS.contacts.secondary.displayNumber} (secondary).`,
   },
   {
     id: "custom-pc-enquiry",
-    question: "Can I enquire about a Custom PC build?",
+    question: "Can you upgrade a slow laptop or build a Custom PC?",
     answer:
-      "Yes. We build custom desktop PCs tailored to your exact work, gaming, editing, or office needs—select Custom PC above to share your requirements on WhatsApp.",
+      "Yes. We handle SSD and RAM upgrades, cooling maintenance, and custom desktop PC builds planned around your apps, games, and comfortable budget.",
   },
   {
     id: "mobile-and-tablet",
-    question: "Do you service mobile phones and tablets of all brands?",
+    question: "Do I confirm repair options before work begins?",
     answer:
-      "Yes. All major smartphone and tablet brands are serviced at our Old Pallavaram workshop.",
+      "Yes. We inspect your device at our Old Pallavaram workshop first and confirm findings and repair options with you before any repair work proceeds.",
   },
 ];

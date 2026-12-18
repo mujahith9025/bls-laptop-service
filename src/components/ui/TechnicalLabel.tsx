@@ -3,22 +3,27 @@ import { cn } from "@/lib/utils";
 
 interface TechnicalLabelProps {
   children: ReactNode;
-  tone?: "dark" | "light";
+  tone?: "auto" | "dark" | "light";
   className?: string;
 }
 
 export function TechnicalLabel({
   children,
-  tone = "dark",
+  tone = "auto",
   className,
 }: TechnicalLabelProps) {
+  const toneClasses =
+    tone === "dark"
+      ? "border-border-dark bg-slate-deep/90 text-cyan-bright"
+      : tone === "light"
+        ? "border-border-light bg-surface-white text-cobalt"
+        : "border-hairline bg-surface-recessed text-brand-link";
+
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-md border px-2.5 py-1 font-mono text-xs font-medium",
-        tone === "dark"
-          ? "border-border-dark bg-slate-deep/90 text-cyan-bright"
-          : "border-border-light bg-surface-white text-cobalt",
+        "inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold tracking-wide",
+        toneClasses,
         className,
       )}
     >

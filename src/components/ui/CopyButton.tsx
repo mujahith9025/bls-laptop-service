@@ -8,7 +8,7 @@ interface CopyButtonProps {
   text: string;
   label: string;
   copiedLabel?: string;
-  tone?: "dark" | "light";
+  tone?: "auto" | "dark" | "light";
   className?: string;
   testId?: string;
 }
@@ -17,7 +17,7 @@ export function CopyButton({
   text,
   label,
   copiedLabel = "Copied",
-  tone = "dark",
+  tone = "auto",
   className,
   testId,
 }: CopyButtonProps) {
@@ -33,6 +33,13 @@ export function CopyButton({
     }
   };
 
+  const toneStyle =
+    tone === "dark"
+      ? "border-border-dark bg-obsidian text-ink-light hover:border-cyan-bright/60"
+      : tone === "light"
+        ? "border-border-light bg-surface-white text-ink-dark hover:border-cobalt"
+        : "border-field-border bg-surface text-ink hover:bg-surface-recessed";
+
   return (
     <button
       type="button"
@@ -40,14 +47,15 @@ export function CopyButton({
       data-testid={testId}
       className={cn(
         "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors cursor-pointer touch-manipulation",
-        tone === "dark"
-          ? "border-border-dark bg-obsidian text-ink-light hover:border-cyan-bright/60"
-          : "border-border-light bg-surface-white text-ink-dark hover:border-cobalt",
+        toneStyle,
         className,
       )}
     >
       {copied ? (
-        <Check className="h-4 w-4 text-whatsapp" aria-hidden="true" />
+        <Check
+          className={cn("h-4 w-4", tone === "auto" ? "text-success-ink" : "text-whatsapp")}
+          aria-hidden="true"
+        />
       ) : (
         <Copy className="h-4 w-4" aria-hidden="true" />
       )}

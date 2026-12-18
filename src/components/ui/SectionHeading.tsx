@@ -6,7 +6,9 @@ interface SectionHeadingProps {
   label?: string;
   title: string;
   description?: string;
-  tone?: "dark" | "light";
+  tone?: "auto" | "dark" | "light";
+  align?: "left" | "center";
+  headingAs?: "h2" | "h3";
   className?: string;
 }
 
@@ -15,26 +17,51 @@ export function SectionHeading({
   label,
   title,
   description,
-  tone = "dark",
+  tone = "auto",
+  align = "left",
+  headingAs = "h2",
   className,
 }: SectionHeadingProps) {
+  const HeadingTag = headingAs;
+
+  const headingColor =
+    tone === "dark"
+      ? "text-ink-light"
+      : tone === "light"
+        ? "text-ink-dark"
+        : "text-ink";
+
+  const bodyColor =
+    tone === "dark"
+      ? "text-ink-muted"
+      : tone === "light"
+        ? "text-ink-dark-muted"
+        : "text-ink-secondary";
+
   return (
-    <div className={cn("max-w-2xl", className)}>
+    <div
+      className={cn(
+        "max-w-2xl",
+        align === "center" && "mx-auto text-center",
+        className,
+      )}
+    >
       {label && <TechnicalLabel tone={tone}>{label}</TechnicalLabel>}
-      <h2
+      <HeadingTag
         id={headingId}
         className={cn(
-          "mt-3 font-display text-[1.625rem] font-semibold leading-[1.14] tracking-[-0.02em] sm:text-3xl lg:text-[2.625rem]",
-          tone === "dark" ? "text-ink-light" : "text-ink-dark",
+          "mt-3 font-display text-[1.625rem] font-semibold leading-[1.14] tracking-[-0.02em] sm:text-3xl lg:text-[2.25rem]",
+          headingColor,
         )}
       >
         {title}
-      </h2>
+      </HeadingTag>
       {description && (
         <p
           className={cn(
             "mt-3 text-[0.9375rem] leading-relaxed sm:text-base",
-            tone === "dark" ? "text-ink-muted" : "text-ink-dark-muted",
+            align === "center" && "mx-auto max-w-[54ch]",
+            bodyColor,
           )}
         >
           {description}
