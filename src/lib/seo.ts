@@ -56,7 +56,7 @@ export function buildRouteMetadata({
   const fullUrl = siteUrl ? `${siteUrl}${normalizedPath}` : undefined;
 
   return {
-    title,
+    title: title.includes(BUSINESS.identity.name) ? { absolute: title } : title,
     description,
     keywords,
     ...(fullUrl ? { alternates: { canonical: fullUrl } } : {}),

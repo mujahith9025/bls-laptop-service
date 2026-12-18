@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { EnquiryBuilder } from "@/components/sections/EnquiryBuilder";
+import { ContactEnquiryForm } from "@/components/inner/ContactEnquiryForm";
 import type { DeviceCategoryId } from "@/types/business";
 
 const VALID_CATEGORIES = new Set<DeviceCategoryId>([
@@ -18,5 +18,5 @@ export function ContactEnquirySlot() {
   const initialCategory: DeviceCategoryId =
     rawDevice && VALID_CATEGORIES.has(rawDevice) ? rawDevice : "laptop";
 
-  return <EnquiryBuilder key={initialCategory} initialCategory={initialCategory} headingAs="h2" />;
+  return <ContactEnquiryForm key={initialCategory} initialCategory={initialCategory} />;
 }

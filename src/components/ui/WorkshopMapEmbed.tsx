@@ -4,20 +4,29 @@ import { useState } from "react";
 import { ExternalLink, MapPin, Navigation } from "lucide-react";
 import { BUSINESS } from "@/data/business";
 import { getMapsDirectionsUrl } from "@/lib/contact";
+import { cn } from "@/lib/utils";
 
-export function WorkshopMapEmbed() {
+interface WorkshopMapEmbedProps {
+  tone?: "auto" | "dark";
+}
+
+export function WorkshopMapEmbed({ tone = "dark" }: WorkshopMapEmbedProps) {
   const [mapLoaded, setMapLoaded] = useState(false);
   const { lat, lng } = BUSINESS.location.coordinates;
   const embedSrc = `https://maps.google.com/maps?q=${lat},${lng}&z=17&output=embed`;
+  const isAuto = tone === "auto";
 
   return (
     <div
-      className="overflow-hidden rounded-2xl border border-border-dark bg-obsidian"
+      className={cn(
+        "overflow-hidden rounded-2xl border",
+        isAuto ? "border-hairline bg-surface shadow-[var(--shadow-card)]" : "border-border-dark bg-obsidian",
+      )}
       data-testid="workshop-map-card"
     >
       {mapLoaded ? (
         <div>
-          <div className="aspect-[16/10] w-full bg-slate-deep sm:aspect-[16/9]">
+          <div className={cn("aspect-[16/10] w-full sm:aspect-[16/9]", isAuto ? "bg-surface-recessed" : "bg-slate-deep")}>
             <iframe
               title="BLS Laptop Service Old Pallavaram Location Map"
               src={embedSrc}
@@ -27,14 +36,22 @@ export function WorkshopMapEmbed() {
               allowFullScreen
             />
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border-dark px-4 py-2.5">
-            <span className="font-mono text-[11px] text-ink-muted">
+          <div
+            className={cn(
+              "flex flex-wrap items-center justify-between gap-2 border-t px-4 py-2.5",
+              isAuto ? "border-hairline" : "border-border-dark",
+            )}
+          >
+            <span className={cn("font-mono text-xs", isAuto ? "text-ink-muted-ui" : "text-ink-muted")}>
               {BUSINESS.location.addressLine1} · {BUSINESS.location.plusCode}
             </span>
             <button
               type="button"
               onClick={() => setMapLoaded(false)}
-              className="min-h-[36px] rounded-md px-2 font-mono text-[11px] text-cyan-bright hover:underline cursor-pointer"
+              className={cn(
+                "min-h-[44px] rounded-md px-2 font-mono text-xs hover:underline cursor-pointer",
+                isAuto ? "text-brand-link" : "text-cyan-bright",
+              )}
             >
               Hide Map
             </button>
@@ -43,11 +60,16 @@ export function WorkshopMapEmbed() {
       ) : (
         <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
           <div>
-            <div className="inline-flex items-center gap-1.5 font-mono text-[11px] text-cyan-bright uppercase">
+            <div
+              className={cn(
+                "inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide",
+                isAuto ? "text-brand-link" : "font-mono text-cyan-bright",
+              )}
+            >
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>On-Demand Interactive Map</span>
+              <span>Interactive Shop Map</span>
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-ink-muted sm:text-sm">
+            <p className={cn("mt-1 text-sm leading-relaxed", isAuto ? "text-ink-secondary" : "text-ink-muted")}>
               Preview Pallava Garden street pin right here without leaving the page.
             </p>
           </div>
@@ -56,7 +78,12 @@ export function WorkshopMapEmbed() {
               type="button"
               onClick={() => setMapLoaded(true)}
               data-testid="load-workshop-map-btn"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-cyan-bright/50 bg-cobalt/25 px-3.5 py-2 text-xs font-semibold text-cyan-bright transition-colors hover:bg-cobalt/40 cursor-pointer touch-manipulation"
+              className={cn(
+                "inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer touch-manipulation",
+                isAuto
+                  ? "border-field-border bg-surface-recessed text-ink hover:border-brand-link"
+                  : "border-cyan-bright/50 bg-cobalt/25 text-cyan-bright hover:bg-cobalt/40",
+              )}
             >
               <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Load Workshop Map</span>
@@ -65,7 +92,12 @@ export function WorkshopMapEmbed() {
               href={getMapsDirectionsUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border-dark bg-slate-deep px-3 py-2 text-xs font-medium text-ink-light transition-colors hover:border-cyan-bright/50"
+              className={cn(
+                "inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors",
+                isAuto
+                  ? "border-hairline bg-surface text-ink hover:border-field-border"
+                  : "border-border-dark bg-slate-deep text-ink-light hover:border-cyan-bright/50",
+              )}
             >
               <span>Maps App</span>
               <ExternalLink className="h-3 w-3" aria-hidden="true" />

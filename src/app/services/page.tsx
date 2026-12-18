@@ -1,39 +1,76 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Layers, MessageCircle, Phone } from "lucide-react";
-import { ServiceDiagram } from "@/components/brand/ServiceDiagram";
+import { ArrowRight, Check, Cpu, HelpCircle, Laptop, Monitor, Smartphone, Tablet } from "lucide-react";
+import { InnerFinalCTA } from "@/components/inner/InnerFinalCTA";
+import { ServiceFaqSection } from "@/components/inner/ServiceFaqSection";
+import { ServicePageHeader } from "@/components/inner/ServicePageHeader";
 import { Container } from "@/components/layout/Container";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { ActionLink } from "@/components/ui/Button";
-import { TechnicalLabel } from "@/components/ui/TechnicalLabel";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BUSINESS } from "@/data/business";
-import { buildWhatsAppUrl, getPhoneHref } from "@/lib/contact";
+import { BLS_FAQS } from "@/data/faq";
 import { buildBreadcrumbJsonLd, buildRouteMetadata } from "@/lib/seo";
+import type { DeviceCategoryId } from "@/types/business";
 
 export const metadata = buildRouteMetadata({
-  title: "All Computer, Laptop, Mobile, Tablet & Custom PC Services | Old Pallavaram",
+  title: "All Device Repair & Custom PC Services | BLS Laptop Service",
   description:
-    "Explore all confirmed repair and custom PC build categories at BLS Laptop Service in Old Pallavaram, Chennai.",
+    "Explore all-brand laptop repair, desktop repair, custom PC builds, mobile phone repair, and tablet care in Old Pallavaram, Chennai.",
   path: "/services",
-  keywords: [
-    "Laptop repair in Pallavaram",
-    "Desktop service in Old Pallavaram",
-    "Custom PC builds in Chennai",
-    "Mobile service in Old Pallavaram",
-    "Tablet service in Chennai",
-  ],
 });
 
-export default function ServicesDirectoryPage() {
+const CATEGORY_ICONS: Record<DeviceCategoryId, typeof Laptop> = {
+  laptop: Laptop,
+  desktop: Monitor,
+  "custom-pc": Cpu,
+  mobile: Smartphone,
+  tablet: Tablet,
+};
+
+const QUICK_PROBLEMS = [
+  { label: "Laptop won't turn on or spilled liquid", href: "/services/laptop-repair" },
+  { label: "Slow laptop needing SSD or RAM upgrade", href: "/services/laptop-repair" },
+  { label: "Desktop tower no-display or upgrade", href: "/services/desktop-repair" },
+  { label: "Planning a tailored Custom PC build", href: "/services/custom-pc-builds" },
+  { label: "Phone screen, battery or charging issue", href: "/services/mobile-repair" },
+  { label: "Tablet glass, touch or charging fault", href: "/services/tablet-repair" },
+] as const;
+
+const HELP_STEPS = [
+  {
+    num: "01",
+    title: "Tell us about your device",
+    body: "Share the device type and brand—whether it is a laptop, desktop, phone, tablet, or custom PC inquiry.",
+  },
+  {
+    num: "02",
+    title: "Explain the problem or goal",
+    body: "Mention what happened (won't power on, cracked screen, overheating, slow performance, or new build needs).",
+  },
+  {
+    num: "03",
+    title: "Contact BLS directly",
+    body: `Message us on WhatsApp or call ${BUSINESS.contacts.primary.displayNumber} before visiting Plot No. 78.`,
+  },
+  {
+    num: "04",
+    title: "Discuss the next steps",
+    body: "Bench inspection identifies the issue clearly so you confirm options before any repair proceeds.",
+  },
+] as const;
+
+export default function ServicesPage() {
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
   ] as const;
 
+  const [laptop, desktop, customPc, mobile, tablet] = BUSINESS.serviceCategories;
+
   return (
-    <div className="flex min-h-screen flex-col bg-obsidian text-ink-light">
+    <div className="flex min-h-screen flex-col bg-canvas text-ink">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBreadcrumbJsonLd(breadcrumbs)) }}
@@ -41,142 +78,183 @@ export default function ServicesDirectoryPage() {
       <SiteHeader />
 
       <main id="main-content" className="flex-1">
-        <section className="border-b border-border-dark bg-obsidian precision-grid-bg py-12 sm:py-16">
+        {/* Section 1 — Hero */}
+        <ServicePageHeader
+          breadcrumbs={breadcrumbs}
+          eyebrow="Five Platforms · All Brands"
+          title="Technology care, built around your needs."
+          description="BLS Laptop Service handles chip-level laptop and desktop repairs, performance upgrades, bespoke custom PC builds, and all-brand mobile and tablet servicing in Old Pallavaram."
+          whatsappCategory="Device Service"
+          whatsappIssue="General service enquiry"
+          primaryCtaLabel="Message on WhatsApp"
+          secondaryAction={{ href: "/contact", label: "Prepare Enquiry" }}
+          visual={
+            <figure className="overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[var(--shadow-card)]">
+              <div className="relative aspect-[16/10] w-full bg-surface-recessed">
+                <Image
+                  src="/images/workshop/motherboard-heatpipe-bench.jpg"
+                  alt="Laptop logic board and copper heatpipes being checked on BLS ESD bench"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 560px"
+                  className="object-cover object-center"
+                />
+              </div>
+              <figcaption className="border-t border-hairline px-4 py-2.5 text-xs text-ink-secondary">
+                All major brands serviced at Plot No. 78, Pallava Garden
+              </figcaption>
+            </figure>
+          }
+        />
+
+        {/* Quick Symptom Router */}
+        <section className="border-b border-hairline bg-canvas-alt py-8">
           <Container>
-            <Breadcrumb items={breadcrumbs} tone="dark" />
-            <TechnicalLabel tone="dark">ALL BRANDS · FIVE DEVICE CATEGORIES</TechnicalLabel>
-            <h1 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight text-ink-light sm:text-5xl">
-              Repairs, upgrades &amp; custom PC builds.
-            </h1>
-            <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-muted sm:text-base">
-              Pick a device category below to check what we handle or send us a quick WhatsApp message.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <ActionLink
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="whatsapp"
-                size="lg"
-              >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span>WhatsApp Workshop</span>
-              </ActionLink>
-              <Link
-                href="/#anatomy"
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-border-dark bg-slate-deep px-5 py-3 text-sm font-semibold text-ink-light transition-colors hover:border-cyan-bright"
-              >
-                <Layers className="h-4 w-4 text-cyan-bright" aria-hidden="true" />
-                <span>Inspect Hardware Layers</span>
-              </Link>
+            <div className="text-xs font-semibold tracking-wider text-brand-link uppercase">
+              Find your service quickly
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {QUICK_PROBLEMS.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-hairline bg-canvas px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:border-brand-link hover:text-brand-link sm:text-sm"
+                >
+                  <span>{item.label}</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              ))}
             </div>
           </Container>
         </section>
 
-        <section className="bg-alabaster py-14 text-ink-dark sm:py-18">
+        {/* Section 2 — Asymmetric 5-Category Discovery Grid */}
+        <section
+          aria-labelledby="services-catalog-heading"
+          className="border-b border-hairline bg-canvas py-12 sm:py-16"
+        >
           <Container>
-            {/* Quick Category Jump Bar */}
-            <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-border-light pb-5">
-              <span className="mr-2 font-mono text-[11px] font-medium text-ink-dark-muted uppercase">
-                Jump to Category:
-              </span>
-              {BUSINESS.serviceCategories.map((cat, idx) => (
-                <a
-                  key={cat.id}
-                  href={`#cat-${cat.id}`}
-                  className="inline-flex min-h-[44px] items-center rounded-lg border border-border-light bg-surface-white px-3.5 py-2 text-xs font-semibold text-ink-dark transition-colors hover:border-cobalt hover:text-cobalt"
-                >
-                  0{idx + 1} · {cat.title}
-                </a>
-              ))}
-            </div>
+            <SectionHeading
+              headingId="services-catalog-heading"
+              tone="auto"
+              label="Confirmed Service Categories"
+              title="Choose a device to see full details."
+              description="Each platform page covers common issues, hardware care capabilities, preparation notes, and direct WhatsApp options."
+            />
 
-            <div className="space-y-6">
-              {BUSINESS.serviceCategories.map((cat, index) => {
-                const isCustomPc = cat.id === "custom-pc";
-                return (
-                  <article
-                    id={`cat-${cat.id}`}
-                    key={cat.id}
-                    className={
-                      isCustomPc
-                        ? "grid grid-cols-1 gap-6 rounded-2xl border border-cobalt/50 bg-obsidian p-6 text-ink-light lg:grid-cols-12 lg:items-center lg:p-7"
-                        : "grid grid-cols-1 gap-6 rounded-2xl border border-border-light bg-surface-white p-6 lg:grid-cols-12 lg:items-center lg:p-7"
-                    }
+            <div className="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-12">
+              {/* Featured Laptop Panel */}
+              <article className="flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-6 shadow-[var(--shadow-card)] lg:col-span-7">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-surface-recessed text-brand-link">
+                      <Laptop className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="text-xs font-medium text-ink-muted-ui">{laptop.brandsNote}</span>
+                  </div>
+                  <h3 className="mt-4 font-display text-2xl font-semibold text-ink">
+                    {laptop.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                    {laptop.summary}
+                  </p>
+                  <ul className="mt-4 grid grid-cols-1 gap-2 border-t border-hairline pt-4 text-sm text-ink sm:grid-cols-2">
+                    {laptop.capabilities.slice(0, 6).map((cap) => (
+                      <li key={cap} className="flex items-start gap-2">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-link" aria-hidden="true" />
+                        <span>{cap}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-6 flex flex-wrap gap-3 border-t border-hairline pt-4">
+                  <Link
+                    href={laptop.routeHref}
+                    data-testid={`directory-link-${laptop.id}`}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
                   >
-                    <div className="lg:col-span-7">
-                      <span
-                        className={
-                          isCustomPc
-                            ? "font-mono text-xs font-medium text-gold-precision uppercase"
-                            : "font-mono text-xs font-medium text-cobalt uppercase"
-                        }
-                      >
-                        0{index + 1} · {cat.brandsNote}
-                      </span>
-                      <h2
-                        className={
-                          isCustomPc
-                            ? "mt-2 font-display text-2xl font-semibold text-ink-light"
-                            : "mt-2 font-display text-2xl font-semibold text-ink-dark"
-                        }
-                      >
-                        {cat.title}
-                      </h2>
-                      <p
-                        className={
-                          isCustomPc
-                            ? "mt-2 text-sm leading-relaxed text-ink-muted sm:text-[0.9375rem]"
-                            : "mt-2 text-sm leading-relaxed text-ink-dark-muted sm:text-[0.9375rem]"
-                        }
-                      >
-                        {cat.summary}
-                      </p>
-                      <ul
-                        className={
-                          isCustomPc
-                            ? "mt-4 grid grid-cols-1 gap-1.5 text-sm text-ink-light sm:grid-cols-2"
-                            : "mt-4 grid grid-cols-1 gap-1.5 text-sm text-ink-dark sm:grid-cols-2"
-                        }
-                      >
-                        {cat.capabilities.map((cap) => (
-                          <li key={cap} className="flex items-start gap-2">
-                            <CheckCircle2
-                              className={
-                                isCustomPc
-                                  ? "mt-0.5 h-4 w-4 shrink-0 text-cyan-bright"
-                                  : "mt-0.5 h-4 w-4 shrink-0 text-cobalt"
-                              }
-                              aria-hidden="true"
-                            />
-                            <span>{cap}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="mt-5 flex flex-wrap gap-3">
+                    <span>Explore Laptop Guide</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href={`/contact?device=${laptop.id}`}
+                    className="inline-flex min-h-[44px] items-center rounded-lg border border-field-border bg-canvas px-4 py-2 text-sm font-medium text-ink hover:bg-surface-recessed"
+                  >
+                    Enquire Now
+                  </Link>
+                </div>
+              </article>
+
+              {/* Stacked Desktop + Custom PC */}
+              <div className="flex flex-col gap-6 lg:col-span-5">
+                {[desktop, customPc].map((cat) => {
+                  const Icon = CATEGORY_ICONS[cat.id];
+                  return (
+                    <article
+                      key={cat.id}
+                      className="flex flex-1 flex-col justify-between rounded-2xl border border-hairline bg-surface p-6 shadow-[var(--shadow-card)]"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <Icon className="h-5 w-5 text-brand-link" aria-hidden="true" />
+                          <span className="text-xs font-medium text-ink-muted-ui">
+                            {cat.brandsNote}
+                          </span>
+                        </div>
+                        <h3 className="mt-3 font-display text-xl font-semibold text-ink">
+                          {cat.title}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+                          {cat.summary}
+                        </p>
+                      </div>
+                      <div className="mt-5 flex flex-wrap gap-3 pt-2">
                         <Link
                           href={cat.routeHref}
                           data-testid={`directory-link-${cat.id}`}
-                          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-cobalt px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-cobalt-action"
+                          className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-brand-link hover:underline"
                         >
                           <span>View {cat.shortLabel} Guide</span>
                           <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </Link>
-                        <Link
-                          href={`/contact?device=${cat.id}`}
-                          className={
-                            isCustomPc
-                              ? "inline-flex min-h-[44px] items-center rounded-lg border border-border-dark bg-slate-deep px-4 py-2 text-sm font-medium text-ink-light hover:border-cyan-bright"
-                              : "inline-flex min-h-[44px] items-center rounded-lg border border-border-light px-4 py-2 text-sm font-medium text-ink-dark hover:border-cobalt"
-                          }
-                        >
-                          Enquire Now
-                        </Link>
                       </div>
-                    </div>
+                    </article>
+                  );
+                })}
+              </div>
 
-                    <div className="lg:col-span-5">
-                      <ServiceDiagram category={cat.id} title={`${cat.title} technical schematic`} />
+              {/* Bottom Pair: Mobile + Tablet */}
+              {[mobile, tablet].map((cat) => {
+                const Icon = CATEGORY_ICONS[cat.id];
+                return (
+                  <article
+                    key={cat.id}
+                    className="flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-6 shadow-[var(--shadow-card)] lg:col-span-6"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <Icon className="h-5 w-5 text-brand-link" aria-hidden="true" />
+                        <span className="text-xs font-medium text-ink-muted-ui">
+                          {cat.brandsNote}
+                        </span>
+                      </div>
+                      <h3 className="mt-3 font-display text-xl font-semibold text-ink">
+                        {cat.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+                        {cat.summary}
+                      </p>
+                    </div>
+                    <div className="mt-5 flex flex-wrap gap-3 pt-2">
+                      <Link
+                        href={cat.routeHref}
+                        data-testid={`directory-link-${cat.id}`}
+                        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-brand-link hover:underline"
+                      >
+                        <span>View {cat.shortLabel} Guide</span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
                     </div>
                   </article>
                 );
@@ -185,33 +263,69 @@ export default function ServicesDirectoryPage() {
           </Container>
         </section>
 
-        <section className="bg-obsidian py-12 text-ink-light">
+        {/* Section 3 — How BLS Helps */}
+        <section
+          aria-labelledby="services-how-heading"
+          className="border-b border-hairline bg-canvas-alt py-12 sm:py-16"
+        >
           <Container>
-            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border-dark bg-slate-deep p-6 sm:flex-row sm:items-center">
-              <div>
-                <h2 className="font-display text-xl font-semibold text-ink-light">
-                  Not sure which category fits?
-                </h2>
-                <p className="mt-1 text-sm text-ink-muted">
-                  Call {BUSINESS.contacts.primary.displayNumber} or share a brief message from the
-                  Contact page.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2.5">
-                <ActionLink href={getPhoneHref(false)} variant="primary" size="md">
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                  <span>Call Now</span>
-                </ActionLink>
-                <Link
-                  href="/contact"
-                  className="inline-flex min-h-[44px] items-center rounded-lg border border-border-dark bg-obsidian px-4 py-2 text-sm font-medium text-ink-light hover:border-cyan-bright"
+            <SectionHeading
+              headingId="services-how-heading"
+              tone="auto"
+              label="How We Help"
+              title="From first message to clear next steps."
+            />
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {HELP_STEPS.map((s) => (
+                <div
+                  key={s.num}
+                  className="rounded-2xl border border-hairline bg-canvas p-5"
                 >
-                  Open Enquiry Builder
-                </Link>
-              </div>
+                  <div className="font-mono text-xs font-semibold text-gold-text">{s.num}</div>
+                  <h3 className="mt-2 font-display text-lg font-semibold text-ink">{s.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">{s.body}</p>
+                </div>
+              ))}
             </div>
           </Container>
         </section>
+
+        {/* Section 4 — Unsure Helper */}
+        <section className="border-b border-hairline bg-canvas py-10 sm:py-12">
+          <Container>
+            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-hairline bg-surface-recessed p-6 sm:flex-row sm:items-center">
+              <div className="flex items-start gap-3">
+                <HelpCircle className="mt-0.5 h-5 w-5 shrink-0 text-brand-link" aria-hidden="true" />
+                <div>
+                  <h2 className="font-display text-xl font-semibold text-ink">
+                    Not sure what’s wrong with your device?
+                  </h2>
+                  <p className="mt-1 text-sm text-ink-secondary">
+                    Describe what you noticed in plain words on our Contact page or call us directly
+                    before making the trip.
+                  </p>
+                </div>
+              </div>
+              <Link
+                href="/contact"
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+              >
+                <span>Open Enquiry Form</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </Container>
+        </section>
+
+        {/* Section 5 — FAQ */}
+        <ServiceFaqSection
+          headingId="services-faq-heading"
+          title="Service questions answered."
+          items={BLS_FAQS}
+        />
+
+        {/* Section 6 — Final CTA */}
+        <InnerFinalCTA />
       </main>
 
       <SiteFooter />

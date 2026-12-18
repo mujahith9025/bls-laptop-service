@@ -3,11 +3,11 @@ import { expect, test } from "@playwright/test";
 const SCREENSHOT_DIR = "test-results/phase5-screenshots";
 
 const SERVICE_ROUTES = [
-  { path: "/services/laptop-repair", file: "10-laptop-service-page.png", heading: /Chip-level precision/i },
-  { path: "/services/desktop-repair", file: "11-desktop-service-page.png", heading: /Full-system diagnostics/i },
-  { path: "/services/custom-pc-builds", file: "12-custom-pc-page.png", heading: /Custom desktop PCs/i },
-  { path: "/services/mobile-repair", file: "13-mobile-service-page.png", heading: /all-brand mobile service/i },
-  { path: "/services/tablet-repair", file: "14-tablet-service-page.png", heading: /repair and troubleshooting for tablets/i },
+  { path: "/services/laptop-repair", file: "10-laptop-service-page.png", heading: /Laptop problems\? Let’s get your device back on track/i },
+  { path: "/services/desktop-repair", file: "11-desktop-service-page.png", heading: /Reliable desktop support for the work that matters/i },
+  { path: "/services/custom-pc-builds", file: "12-custom-pc-page.png", heading: /A PC built around what you need/i },
+  { path: "/services/mobile-repair", file: "13-mobile-service-page.png", heading: /Your everyday device deserves careful attention/i },
+  { path: "/services/tablet-repair", file: "14-tablet-service-page.png", heading: /Care for the devices that keep you connected/i },
 ] as const;
 
 test.describe("BLS Laptop Service — Phase 5 Website, Routes, SEO & Visual Review", () => {
@@ -20,8 +20,8 @@ test.describe("BLS Laptop Service — Phase 5 Website, Routes, SEO & Visual Revi
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "networkidle" });
-    await expect(page.getByTestId("hero-workbench")).toBeVisible();
-    await page.waitForTimeout(400);
+    await expect(page.getByTestId("home-hero")).toBeVisible();
+    await page.waitForTimeout(300);
 
     // Ensure zero heavy WebGL canvas
     await expect(page.locator("canvas")).toHaveCount(0);
@@ -30,26 +30,26 @@ test.describe("BLS Laptop Service — Phase 5 Website, Routes, SEO & Visual Revi
     await page.screenshot({ path: `${SCREENSHOT_DIR}/01-homepage-hero.png` });
 
     // 2. Homepage Services Section
-    const servicesSection = page.getByTestId("section-services");
+    const servicesSection = page.getByTestId("home-services");
     await servicesSection.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(200);
     await expect(page.getByTestId("service-link-laptop")).toHaveAttribute(
       "href",
       "/services/laptop-repair",
     );
     await page.screenshot({ path: `${SCREENSHOT_DIR}/02-homepage-services.png` });
 
-    // 3. Hardware Experience Section (#anatomy)
-    await page.locator("#anatomy").scrollIntoViewIfNeeded();
-    await page.waitForTimeout(500);
+    // 3. Precision Reveal & Why BLS (#why-bls & #precision-reveal)
+    await page.getByTestId("precision-reveal-preview").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(200);
     await page.screenshot({ path: `${SCREENSHOT_DIR}/03-homepage-hardware-experience.png` });
 
-    // 4. Why BLS + Multi-Device Triage (#triage)
+    // 4. How It Works + Quick Enquiry (#triage)
     const triageSection = page.getByTestId("section-triage");
     await triageSection.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(200);
 
-    // Test EnquiryBuilder validation (no chip / no notes triggers helpful alert, not fake success)
+    // Test QuickEnquiry validation
     await page.getByTestId("enquiry-whatsapp-submit").evaluate((el) => {
       el.removeAttribute("target");
     });
@@ -66,15 +66,11 @@ test.describe("BLS Laptop Service — Phase 5 Website, Routes, SEO & Visual Revi
     );
     await page.screenshot({ path: `${SCREENSHOT_DIR}/04-homepage-why-bls-triage.png` });
 
-    // 5. Enquiry Process (#how-it-works) & Trust Snapshot (#trust)
-    await page.getByTestId("section-process").scrollIntoViewIfNeeded();
-    await page.waitForTimeout(300);
+    // 5-6. Trust Snapshot & Location Section (#visit)
+    await page.getByTestId("home-trust-location").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(200);
     await expect(page.getByTestId("section-trust")).toContainText("4.9 / 5 (84)");
     await page.screenshot({ path: `${SCREENSHOT_DIR}/05-homepage-enquiry-process.png` });
-
-    // 6. Location Section (#visit)
-    await page.getByTestId("section-location").scrollIntoViewIfNeeded();
-    await page.waitForTimeout(300);
     await expect(page.getByTestId("visit-directions-cta")).toHaveAttribute("href", /google\.com\/maps/);
     await page.screenshot({ path: `${SCREENSHOT_DIR}/06-homepage-location.png` });
 
@@ -127,7 +123,7 @@ test.describe("BLS Laptop Service — Phase 5 Website, Routes, SEO & Visual Revi
     // All Services Directory (/services)
     await page.goto("/services", { waitUntil: "networkidle" });
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      /Repairs, upgrades & custom PC builds/i,
+      /Technology care, built around your needs/i,
     );
     await expect(page.locator("canvas")).toHaveCount(0);
 
@@ -150,7 +146,7 @@ test.describe("BLS Laptop Service — Phase 5 Website, Routes, SEO & Visual Revi
     // 15. About page
     await page.goto("/about", { waitUntil: "networkidle" });
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      /Your local workshop for laptops, PCs & phones/i,
+      /Technology deserves a second life/i,
     );
     await page.screenshot({ path: `${SCREENSHOT_DIR}/15-about-page.png` });
 
@@ -170,7 +166,7 @@ test.describe("BLS Laptop Service — Phase 5 Website, Routes, SEO & Visual Revi
     // 17. Mobile Homepage (390x844)
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/", { waitUntil: "networkidle" });
-    await expect(page.getByTestId("hero-workbench")).toBeVisible();
+    await expect(page.getByTestId("home-hero")).toBeVisible();
     await page.waitForTimeout(300);
     await expect(page.getByTestId("mobile-action-bar")).toBeVisible();
 
@@ -203,24 +199,28 @@ test.describe("BLS Laptop Service — Phase 5 Website, Routes, SEO & Visual Revi
     }
   });
 
-  test("verifies rectified accessibility IDs, 3D-to-enquiry prefill funnel, secondary WhatsApp CTA, and ?module deep-link", async ({
+  test("verifies homepage ARIA headings, reveal-to-enquiry prefill funnel, secondary WhatsApp CTA, and on-demand map", async ({
     page,
   }) => {
     test.setTimeout(90_000);
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/?module=cooling#anatomy", { waitUntil: "networkidle" });
-    await expect(page.getByTestId("hardware-layer-bench")).toBeVisible();
+    await page.goto("/", { waitUntil: "networkidle" });
+    await expect(page.getByTestId("precision-reveal-preview")).toBeVisible();
 
-    // 1. URL ?module=cooling deep-link selects Cooling module immediately
-    await expect(page.getByTestId("anatomy-tab-cooling")).toHaveAttribute("aria-selected", "true");
+    // 1. Select Cooling Fan & Vents in Precision Reveal
+    await page.getByTestId("reveal-tab-cooling").click();
+    await expect(page.getByTestId("reveal-tab-cooling")).toHaveAttribute("aria-selected", "true");
 
-    // 2. All 5 section aria-labelledby target IDs resolve to visible headings
+    // 2. All homepage section aria-labelledby target IDs resolve cleanly
     for (const headingId of [
+      "hero-heading",
       "services-heading",
-      "triage-heading",
+      "why-bls-heading",
       "process-heading",
+      "precision-reveal-heading",
       "location-heading",
       "faq-heading",
+      "final-cta-heading",
     ]) {
       await expect(page.locator(`#${headingId}`)).toHaveCount(1);
     }
@@ -231,8 +231,8 @@ test.describe("BLS Laptop Service — Phase 5 Website, Routes, SEO & Visual Revi
       /https:\/\/wa\.me\/918428186305/,
     );
 
-    // 4. Anatomy "Add to Enquiry Brief" pre-populates #triage EnquiryBuilder
-    await page.getByTestId("anatomy-prefill-enquiry").click();
+    // 4. Precision Reveal prefill CTA populates #triage QuickEnquiry cleanly
+    await page.getByTestId("reveal-prefill-enquiry").click();
     await expect(page.getByTestId("triage-tab-laptop")).toHaveAttribute("aria-selected", "true");
     await expect(page.getByTestId("triage-chip-overheating-loud-fan")).toHaveAttribute(
       "aria-pressed",
@@ -240,15 +240,8 @@ test.describe("BLS Laptop Service — Phase 5 Website, Routes, SEO & Visual Revi
     );
     await expect(page.getByTestId("enquiry-prepared-status")).toBeVisible();
 
-    // 5. Real Google Maps workshop photos, live IST status badge, on-demand map & safe care guide
-    await expect(page.getByTestId("workshop-status-inline")).toBeVisible();
-    await expect(page.getByTestId("safe-care-guide")).toBeVisible();
-    await page.getByTestId("care-tab-liquid-spill").click();
-    await page.getByTestId("care-prefill-btn").click();
-    await expect(page.getByTestId("triage-chip-broken-hinge-or-liquid-spill")).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
+    // 5. Real workshop photos, live IST status badge & on-demand map
+    await expect(page.getByTestId("workshop-status-pill").first()).toBeVisible();
     await expect(page.getByTestId("workshop-gallery")).toBeVisible();
     await page.getByTestId("load-workshop-map-btn").click();
     await expect(page.locator("[data-testid='workshop-map-card'] iframe")).toBeVisible();

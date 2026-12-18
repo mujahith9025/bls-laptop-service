@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { BUSINESS } from "@/data/business";
 import { buildLocalBusinessJsonLd, getMetadataBase } from "@/lib/seo";
 import "./globals.css";
@@ -28,7 +29,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#060911",
+  themeColor: "#F5F3EE",
   width: "device-width",
   initialScale: 1,
 };
@@ -60,6 +61,13 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Blocking synchronous pre-paint initializer:
+ * Strictly sets "light" on first visit regardless of OS scheme, applying "dark"
+ * only if the user previously persisted "dark" in localStorage("bls-theme").
+ */
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("bls-theme");var m=t==="dark"?"dark":"light";var r=document.documentElement;r.dataset.theme=m;r.style.colorScheme=m;var meta=document.querySelector('meta[name="theme-color"]');if(meta){meta.setAttribute("content",m==="dark"?"#101827":"#F5F3EE");}}catch(e){document.documentElement.dataset.theme="light";document.documentElement.style.colorScheme="light";}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -71,20 +79,27 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="light"
+      suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-obsidian text-ink-light antialiased selection:bg-cyan-bright selection:text-obsidian">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-signal selection:text-obsidian">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
         />
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-cyan-bright focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-obsidian"
-        >
-          Skip to main content
-        </a>
-        {children}
+        <ThemeProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          >
+            Skip to main content
+          </a>
+          {children}
+        </ThemeProvider>
         {isVercelRuntime && <Analytics />}
         {isVercelRuntime && <SpeedInsights />}
       </body>

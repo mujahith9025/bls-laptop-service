@@ -8,11 +8,11 @@ const VIEWPORTS = [
 ] as const;
 
 for (const vp of VIEWPORTS) {
-  test(`captures minimal hero & interactive layer bench at ${vp.name}`, async ({ page }) => {
+  test(`captures reconstructed hero & precision reveal preview at ${vp.name}`, async ({ page }) => {
     await page.setViewportSize({ width: vp.width, height: vp.height });
     await page.goto("/", { waitUntil: "networkidle" });
-    await expect(page.getByTestId("hero-workbench")).toBeVisible();
-    await page.waitForTimeout(400);
+    await expect(page.getByTestId("home-hero")).toBeVisible();
+    await page.waitForTimeout(300);
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
@@ -24,9 +24,9 @@ for (const vp of VIEWPORTS) {
       fullPage: false,
     });
 
-    await page.locator("#anatomy").scrollIntoViewIfNeeded();
-    await page.getByTestId("layer-hotspot-cooling").click();
-    await page.waitForTimeout(550);
+    await page.getByTestId("precision-reveal-preview").scrollIntoViewIfNeeded();
+    await page.getByTestId("reveal-hotspot-cooling").click();
+    await page.waitForTimeout(350);
 
     await page.screenshot({
       path: `test-results/screenshots/phase4-${vp.name}-exploded.png`,
